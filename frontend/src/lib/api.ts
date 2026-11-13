@@ -1,0 +1,32 @@
+export interface HealthResponse {
+  status: "ok";
+  service: "locallens-api";
+  version: string;
+  supabase_configured: boolean;
+}
+const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
+  const response = await fetch(`${baseUrl}/api/health`, {
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(8000)])
+      : AbortSignal.timeout(8000),
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) throw new Error(`API вернул HTTP ${response.status}`);
+  const data: unknown = await response.json();
+  if (
+    !data ||
+    typeof data !== "object" ||
+    !("status" in data) ||
+    data.status !== "ok" ||
+    !("service" in data) ||
+    data.service !== "locallens-api" ||
+    !("version" in data) ||
+    typeof data.version !== "string" ||
+    !("supabase_configured" in data) ||
+    typeof data.supabase_configured !== "boolean"
+  ) {
+    throw new Error("Некорректный ответ API");
+  }
+  return data as HealthResponse;
+}
