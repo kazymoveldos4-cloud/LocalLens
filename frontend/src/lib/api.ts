@@ -1,12 +1,17 @@
+import { resolveApiBaseUrl } from "./runtime";
+
 export interface HealthResponse {
   status: "ok";
   service: "locallens-api";
   version: string;
   supabase_configured: boolean;
 }
-const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+export const apiBaseUrl = resolveApiBaseUrl(
+  import.meta.env.VITE_API_BASE_URL,
+  import.meta.env.DEV,
+);
 export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
-  const response = await fetch(`${baseUrl}/api/health`, {
+  const response = await fetch(`${apiBaseUrl}/api/health`, {
     signal: signal
       ? AbortSignal.any([signal, AbortSignal.timeout(8000)])
       : AbortSignal.timeout(8000),

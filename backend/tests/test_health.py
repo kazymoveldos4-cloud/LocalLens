@@ -19,25 +19,37 @@ def test_health_contract(client):
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json() == {
-        "status": "ok", "service": "locallens-api", "version": "0.1.0",
+        "status": "ok",
+        "service": "locallens-api",
+        "version": "0.1.0",
         "supabase_configured": False,
     }
 
 
-@pytest.mark.parametrize("origin", ["http://localhost:5173", "http://127.0.0.1:5173"])
+@pytest.mark.parametrize(
+    "origin", ["http://localhost:5173", "http://127.0.0.1:5173", "http://tauri.localhost"]
+)
 def test_allowed_cors(client, origin):
-    response = client.options("/api/health", headers={
-        "Origin": origin, "Access-Control-Request-Method": "GET",
-    })
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "GET",
+        },
+    )
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == origin
     assert "access-control-allow-credentials" not in response.headers
 
 
 def test_disallowed_cors(client):
-    response = client.options("/api/health", headers={
-        "Origin": "https://untrusted.example", "Access-Control-Request-Method": "GET",
-    })
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": "https://untrusted.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
     assert response.status_code == 400
     assert "access-control-allow-origin" not in response.headers
 
@@ -76,12 +88,24 @@ def test_partial_supabase_rejected():
 
 def test_privileged_key_rejected():
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, supabase_url="https://project.supabase.co",
-                 supabase_publishable_key="sb_secret_example")
+        Settings(
+            _env_file=None,
+            supabase_url="https://project.supabase.co",
+            supabase_publishable_key="sb_secret_example",
+        )
 
 
 def test_supabase_client_can_be_prepared_without_network():
-    settings = Settings(_env_file=None, supabase_url="https://project.supabase.co",
-                        supabase_publishable_key="sb_publishable_example")
+    settings = Settings(
+        _env_file=None,
+        supabase_url="https://project.supabase.co",
+        supabase_publishable_key="sb_publishable_example",
+    )
     assert settings.supabase_configured
     assert create_public_client(settings) is not None
+
+
+def test_desktop_disables_docs_and_keeps_health():
+    with TestClient(create_app(Settings(_env_file=None, app_env="desktop"))) as client:
+        assert client.get("/docs").status_code == 404
+        assert client.get("/api/health").status_code == 200

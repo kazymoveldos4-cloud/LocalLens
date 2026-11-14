@@ -5,18 +5,16 @@ describe("health API contract", () => {
   it("accepts the backend response", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(
-            JSON.stringify({
-              status: "ok",
-              service: "locallens-api",
-              version: "0.1.0",
-              supabase_configured: false,
-            }),
-          ),
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            status: "ok",
+            service: "locallens-api",
+            version: "0.1.0",
+            supabase_configured: false,
+          }),
         ),
+      ),
     );
     expect((await getHealth()).status).toBe("ok");
   });
