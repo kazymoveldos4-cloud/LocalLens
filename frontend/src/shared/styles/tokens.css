@@ -1,0 +1,18 @@
+:root {
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-text: #111827;
+  --color-muted: #475569;
+  --color-accent: #ff8a00;
+  --color-border: #e5e7eb;
+  --color-primary-soft: #f0fdf7;
+  --color-secondary-accent: #00a878;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-fast: 160ms;
+  --font-body: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --radius-card: 16px;
+  --sidebar-width: 232px;
+  --space-page: clamp(22px, 3vw, 48px);
+}

@@ -86,6 +86,7 @@ def test_guide_uses_official_sdk_and_canonical_sources(client, sdk):
     call = sdk.generate.call_args.kwargs
     assert call["model"] == "gemini-3.8-flash"
     assert call["config"].response_mime_type == "application/json"
+    assert "Kazakh (kk-KZ)" in call["config"].system_instruction
     options = sdk.factory.call_args.kwargs["http_options"]
     assert options.timeout == 30000
     assert options.retry_options.attempts == 1

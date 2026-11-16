@@ -2,7 +2,7 @@
 
 Windows Desktop-приложение для изучения мест и культуры. Основной язык — Python 3.12; бизнес-логика и AI находятся в FastAPI. Интерфейс — React + TypeScript + Vite, desktop shell — Tauri 2, база и авторизация — Supabase PostgreSQL/Auth. Совместная разработка двух человек через GitHub.
 
-Работающие страницы, Layout, Sidebar, маршрутизация и `/api/health` сохранены. Пока React и FastAPI запускаются локально, Python отдельно от Tauri. Подключены Gemini AI Guide, WildLens, рекомендации и пояснения Route Planner; есть вход в существующий Supabase аккаунт. Карта, сохранения и автономная упаковка backend ещё не реализованы. Серверный каталог пока содержит два публичных объекта с источниками UNESCO. Подготовлен read-only `/api/auth/me` для серверной проверки Supabase access token; таблицы и данные не менялись.
+Работающие страницы, Layout, Sidebar, маршрутизация и `/api/health` сохранены. Пока React и FastAPI запускаются локально, Python отдельно от Tauri. Подключены Gemini AI Guide, WildLens, рекомендации и пояснения Route Planner; есть вход в существующий Supabase аккаунт. MapLibre-карты и локальные сохранения на устройстве реализованы; облачная синхронизация и автономная упаковка backend остаются следующими этапами. Серверный каталог пока содержит два публичных объекта с источниками UNESCO. Подготовлен read-only `/api/auth/me` для серверной проверки Supabase access token; таблицы и данные не менялись.
 
 ## Структура
 
@@ -104,3 +104,11 @@ cd backend
 - [Изменённые файлы](docs/FILES.md)
 
 Push, публикация installer и изменения внешней базы автоматически не выполняются.
+
+## UI/UX: казахский интерфейс
+
+Основной и единственный язык — kk-KZ. Статические тексты: frontend/src/locales/kk.json; helper/форматирование — frontend/src/shared/i18n; общие компоненты и токены — frontend/src/shared. Home и Sidebar обновлены как образец. Компоновка остальных разделов ждёт подтверждения; их тексты уже переведены. [Premium Map-First Discover: изменения, превью и проверки](docs/MAP_FIRST_DISCOVER.md). История: [Hybrid Travel Experience](docs/TRAVEL_UI_REDESIGN.md). История: [Explorer Dashboard](docs/EXPLORER_DASHBOARD.md). История предыдущего варианта: [международный Home](docs/INTERNATIONAL_REDESIGN.md). Предыдущий вариант сохранён в [отчёте первого редизайна](docs/UI_REDESIGN_STAGE1.md).
+
+## Остальные frontend-страницы
+
+Все восемь разделов оформлены в стиле утверждённого Home. [Файлы, запуск, проверки и ограничения](docs/REMAINING_FRONTEND_PAGES.md). События демонстрационные; сохранения только на устройстве; AI использует существующий FastAPI API без имитации ответов.

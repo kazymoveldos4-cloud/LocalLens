@@ -1,3 +1,4 @@
+import { format, kk, UiError } from "../shared/i18n";
 import { resolveApiBaseUrl } from "./runtime";
 
 export interface HealthResponse {
@@ -17,7 +18,8 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
       : AbortSignal.timeout(8000),
     headers: { Accept: "application/json" },
   });
-  if (!response.ok) throw new Error(`API вернул HTTP ${response.status}`);
+  if (!response.ok)
+    throw new UiError(format(kk.errors.http, { status: response.status }));
   const data: unknown = await response.json();
   if (
     !data ||
@@ -31,7 +33,7 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
     !("supabase_configured" in data) ||
     typeof data.supabase_configured !== "boolean"
   ) {
-    throw new Error("Некорректный ответ API");
+    throw new UiError(kk.errors.invalidApi);
   }
   return data as HealthResponse;
 }

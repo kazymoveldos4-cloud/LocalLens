@@ -1,84 +1,102 @@
-import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { Aperture, ArrowUpRight, Menu, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { Globe2, Menu } from "lucide-react";
 import { navigation } from "./navigation";
+import { Sidebar } from "../shared/components/Sidebar";
+import { format, kk } from "../shared/i18n";
 export function Layout() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(() => {
+    try {
+      return localStorage.getItem("locallens.sidebar.compact") !== "false";
+    } catch {
+      return true;
+    }
+  });
+  const toggleCompact = () =>
+    setCompact((value) => {
+      const next = !value;
+      try {
+        localStorage.setItem("locallens.sidebar.compact", String(next));
+      } catch {
+        /* Storage may be unavailable in private contexts. */
+      }
+      return next;
+    });
+  const close = useCallback(() => setOpen(false), []);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 861px)");
+    const change = () => {
+      if (media.matches) setOpen(false);
+    };
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, []);
   const location = useLocation();
+  const mapFirst = location.pathname === "/";
   const current = navigation.find((item) => item.path === location.pathname);
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main">
-        Перейти к содержимому
+    <div
+      className={`app-shell explorer-shell ${compact ? "is-compact" : ""} ${mapFirst ? "map-first-shell" : ""}`}
+    >
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus();
+          main?.scrollIntoView({ block: "start" });
+        }}
+      >
+        {kk.shell.skip}
       </a>
-      <aside className={`sidebar ${open ? "is-open" : ""}`}>
-        <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark">
-            <Aperture size={28} />
-          </span>
-          LocalLens<span className="green-text">.</span>
-        </NavLink>
-        <p className="nav-caption">ВАШ МИР БЛИЖЕ</p>
-        <nav aria-label="Главная навигация">
-          {navigation.map(({ path, label, icon: Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === "/"}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `nav-link ${isActive ? "active" : ""}`
-              }
-            >
-              <Icon size={19} />
-              <span>{label}</span>
-            </NavLink>
-          ))}
-        </nav>
-        <div className="sidebar-note">
-          <span>
-            Меньше туристических троп.
-            <br />
-            Больше настоящего.
-          </span>
-          <ArrowUpRight size={20} />
-          <small>Новый взгляд на знакомый мир</small>
-        </div>
-        <div className="sidebar-footer">
-          <span className="status-dot" />
-          Foundation <span>v0.1</span>
-        </div>
-      </aside>
+      <Sidebar
+        open={open}
+        onClose={close}
+        compact={compact}
+        onToggleCompact={toggleCompact}
+      />
       {open && (
         <button
           className="sidebar-overlay"
-          aria-label="Закрыть меню"
-          onClick={() => setOpen(false)}
+          aria-label={kk.shell.closeMenu}
+          onClick={close}
         />
       )}
-      <div className="workspace">
+      <div className="workspace" inert={open}>
         <header className="topbar">
           <div className="breadcrumbs">
             <button
+              id="mobile-menu-toggle"
               className="icon-button mobile-menu"
-              aria-label={open ? "Закрыть меню" : "Открыть меню"}
+              aria-label={open ? kk.shell.closeMenu : kk.shell.openMenu}
               aria-expanded={open}
+              aria-controls="main-sidebar"
               onClick={() => setOpen(!open)}
             >
-              {open ? <X size={22} /> : <Menu size={22} />}
+              <Menu size={22} />
             </button>
-            <span>LocalLens</span>
-            <span>/</span>
-            <strong>{current?.english ?? "404"}</strong>
+            <span className="breadcrumb-brand">{kk.brand.name}</span>
+            <span className="breadcrumb-divider" aria-hidden="true">
+              /
+            </span>
+            <strong>{current?.label ?? kk.sections.notFound.eyebrow}</strong>
           </div>
-          <span className="topbar-tag">Откройте своё рядом ✳</span>
+          {mapFirst && <div id="discover-search-slot" />}
+          <span className="language-label" aria-label={kk.shell.languageLabel}>
+            <Globe2 size={15} />
+            {kk.shell.language}
+          </span>
         </header>
         <main id="main" tabIndex={-1}>
           <Outlet />
         </main>
         <footer className="page-footer">
-          <span>© {new Date().getFullYear()} LocalLens</span>
-          <span>Места. Люди. Истории.</span>
+          <span>
+            {format(kk.shell.copyright, { year: new Date().getFullYear() })}
+          </span>
+          <span>{kk.shell.footer}</span>
         </footer>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { kk } from "../shared/i18n";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getHealth } from "./api";
 afterEach(() => vi.unstubAllGlobals());
@@ -27,6 +28,6 @@ describe("health API contract", () => {
   });
   it("rejects an unexpected payload", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}")));
-    await expect(getHealth()).rejects.toThrow("Некорректный");
+    await expect(getHealth()).rejects.toThrow(kk.errors.invalidApi);
   });
 });

@@ -1,3 +1,4 @@
+import { kk } from "../shared/i18n";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@supabase/supabase-js";
 vi.mock("./supabase", () => ({ supabase: { auth: { getSession: vi.fn() } } }));
@@ -34,7 +35,9 @@ describe("AI requests use backend authentication", () => {
     });
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
-    await expect(aiRequest("ai-guide/ask", {})).rejects.toThrow("войдите");
+    await expect(aiRequest("ai-guide/ask", {})).rejects.toThrow(
+      kk.errors.loginFirst,
+    );
     expect(fetch).not.toHaveBeenCalled();
   });
   it("sends raw image bytes and explicit consent", async () => {

@@ -1,6 +1,6 @@
 import { apiBaseUrl } from "./api";
 import { supabase } from "./supabase";
-
+import { format, kk, UiError } from "../shared/i18n";
 export interface Place {
   id: string;
   name: string;
@@ -19,6 +19,7 @@ export interface GuideResult {
   answer: string;
   places: Place[];
   notice: string;
+  insufficient_evidence?: boolean;
 }
 export interface RecommendationResult {
   items: { place: Place; score: number }[];
@@ -43,28 +44,24 @@ export interface WildResult {
   }[];
   notice: string;
 }
-
 export async function loadPlaces(): Promise<Place[]> {
   const response = await fetch(`${apiBaseUrl}/api/places`, {
     signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok)
-    throw new Error("Не удалось загрузить проверенный каталог.");
+  if (!response.ok) throw new UiError(kk.errors.catalog);
   return (await response.json()).places;
 }
-
 export async function aiRequest<T>(
   path: string,
   data: object | File,
   consent = false,
 ): Promise<T> {
-  if (!supabase)
-    throw new Error("Для AI нужен настроенный Supabase и вход в аккаунт.");
+  if (!supabase) throw new UiError(kk.errors.authRequired);
   const {
     data: { session },
     error,
   } = await supabase.auth.getSession();
-  if (error || !session) throw new Error("Сначала войдите в аккаунт.");
+  if (error || !session) throw new UiError(kk.errors.loginFirst);
   const image = data instanceof File;
   const response = await fetch(`${apiBaseUrl}/api/${path}`, {
     method: "POST",
@@ -77,19 +74,21 @@ export async function aiRequest<T>(
     body: image ? data : JSON.stringify(data),
   });
   if (!response.ok) {
+    const retry = response.headers.get("Retry-After") ?? "60";
+    const seconds = /^\d+$/.test(retry)
+      ? Math.max(1, Math.min(86400, Number(retry)))
+      : 60;
     const messages: Record<number, string> = {
-      401: "Сессия недействительна. Войдите снова.",
-      413: "Файл или запрос слишком большой. Максимум изображения — 5 MiB.",
-      415: "Нужен настоящий JPEG, PNG или WebP без анимации.",
-      422: "Проверьте запрос, изображение и согласие на обработку.",
-      429: `Лимит AI-запросов. Повторите через ${response.headers.get("Retry-After") ?? "60"} с.`,
-      502: "AI не смог дать допустимый ответ. Попробуйте уточнить запрос.",
-      503: "Сервис AI недоступен или не настроен на сервере.",
-      504: "AI не успел ответить. Можно повторить запрос позже.",
+      401: kk.errors.session,
+      413: kk.errors.tooLarge,
+      415: kk.errors.format,
+      422: kk.errors.validation,
+      429: format(kk.errors.rateLimit, { seconds }),
+      502: kk.errors.invalidAnswer,
+      503: kk.errors.unavailable,
+      504: kk.errors.timeout,
     };
-    throw new Error(
-      messages[response.status] ?? "Запрос не выполнен. Попробуйте позже.",
-    );
+    throw new UiError(messages[response.status] ?? kk.errors.generic);
   }
   return response.json();
 }

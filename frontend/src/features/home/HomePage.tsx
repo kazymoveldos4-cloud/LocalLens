@@ -1,144 +1,163 @@
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { kk } from "../../shared/i18n";
 import {
-  ArrowRight,
-  Compass,
-  Gem,
-  Sparkles,
-  MapPin,
-  Route,
-  ScanEye,
-} from "lucide-react";
-import { ApiStatus } from "../../components/ApiStatus";
-import { isSupabaseConfigured } from "../../lib/supabase";
-const journeys = [
-  {
-    title: "За пределами путеводителя",
-    label: "Hidden Gems",
-    description: "Маленькие открытия с большой историей.",
-    path: "/hidden-gems",
-    icon: Gem,
-    color: "sand",
-  },
-  {
-    title: "У каждого места свой голос",
-    label: "Culture",
-    description: "Традиции, люди и культурный контекст.",
-    path: "/culture",
-    icon: Compass,
-    color: "sage",
-  },
-  {
-    title: "Ваш личный проводник",
-    label: "AI Guide",
-    description: "Идеи для путешествий с помощью AI.",
-    path: "/ai-guide",
-    icon: Sparkles,
-    color: "lavender",
-  },
-];
+  filterDestinations,
+  type Destination,
+  type Region,
+  type Interest,
+} from "../../shared/data/destinations";
+import { DestinationDialog } from "../../shared/ui/DestinationDialog";
+import coordinates from "../../shared/data/coordinates.json";
+import { DiscoverHeader } from "./components/discover/DiscoverHeader";
+import { RecommendationsPanel } from "./components/discover/RecommendationsPanel";
+import { CompactAIGuide } from "./components/discover/CompactAIGuide";
+import { FullScreenDiscoverMap } from "./components/discover/FullScreenDiscoverMap";
+const MapCanvas = lazy(() => import("./components/discover/DiscoverMap"));
 export function HomePage() {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => setHost(document.getElementById("discover-search-slot")), []);
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState<Region>("all");
+  const [interest, setInterest] = useState<Interest | "all">("all");
+  const [activeId, setActiveId] = useState("bali");
+  const [mode, setMode] = useState<"pointer" | "keyboard">("pointer");
+  const [selected, setSelected] = useState<Destination | null>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const items = useMemo(
+    () =>
+      filterDestinations(query, region).filter(
+        (d) => interest === "all" || d.interests.includes(interest),
+      ),
+    [query, region, interest],
+  );
+  const active = items.find((d) => d.id === activeId) ?? items[0] ?? null;
+  const select = (d: Destination, keyboard = false) => {
+    setMode(keyboard ? "keyboard" : "pointer");
+    setActiveId(d.id);
+  };
+  const details = (d: Destination) => {
+    setMode("keyboard");
+    setActiveId(d.id);
+    setSelected(d);
+  };
+  const header = (
+    <DiscoverHeader
+      query={query}
+      onQuery={(value) => {
+        setMode("keyboard");
+        setQuery(value);
+      }}
+      region={region}
+      onRegion={(value) => {
+        setMode("keyboard");
+        setRegion(value);
+      }}
+      interest={interest}
+      onInterest={(value) => {
+        setMode("keyboard");
+        setInterest(value);
+      }}
+    />
+  );
   return (
-    <>
-      <div className="page-heading">
+    <div className="map-first-home">
+      {host && createPortal(header, host)}
+      <section className="discover-banner" aria-label={kk.mapFirst.banner}>
         <div>
-          <span className="eyebrow">ЛЮБОПЫТСТВО ВЕДЁТ ДАЛЬШЕ</span>
-          <h1>
-            Мир ближе, чем кажется<span className="green-text">.</span>
-          </h1>
+          <strong>{kk.mapFirst.banner}</strong>
+          {active && (
+            <span>
+              <MapPin size={12} />
+              {kk.discovery.destinations[active.id].city}
+              <span aria-hidden="true"> · </span>
+              {kk.discovery.destinations[active.id].country}
+            </span>
+          )}
         </div>
-        <span className="badge">Начало путешествия</span>
-      </div>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="hero-kicker">
-            <MapPin size={15} />
-            МЕСТА С ХАРАКТЕРОМ
-          </span>
-          <h2>
-            Сверните
-            <br />с привычного
-            <br />
-            <em>маршрута.</em>
-          </h2>
-          <p>
-            Взгляните на знакомые улицы по-новому.
-            <br />
-            Найдите места, которые хочется сохранить.
-          </p>
-          <Link to="/explore" className="button light">
-            Начать исследование
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-        <div className="landscape" aria-hidden="true">
-          <div className="sun" />
-          <div className="hill hill-back" />
-          <div className="hill hill-middle" />
-          <div className="hill hill-front" />
-          <div className="trail" />
-          <div className="map-label">
-            <MapPin size={17} />
-            Где-то начинается ваша история
-          </div>
-          <span className="landscape-caption">
-            A DIFFERENT POINT OF VIEW · LOCALLENS
-          </span>
-        </div>
+        <Link to="/route-planner">
+          {kk.mapFirst.plan}
+          <ArrowUpRight size={15} />
+        </Link>
       </section>
-      <div className="section-heading">
-        <h2>Какое открытие сегодня?</h2>
-        <span>
-          Выберите направление
-          <ArrowRight size={16} />
-        </span>
-      </div>
-      <div className="journey-grid">
-        {journeys.map(
-          ({ title, label, description, path, icon: Icon, color }) => (
-            <Link className={`journey-card ${color}`} to={path} key={path}>
-              <div className="card-top">
-                <span className="card-icon">
-                  <Icon size={22} />
-                </span>
-                <ArrowRight size={18} />
+      <div className="discover-columns">
+        <section className="discover-map-panel" aria-label={kk.mapFirst.map}>
+          <Suspense
+            fallback={
+              <div className="discover-map-fallback" role="status">
+                {kk.mapFirst.loading}
               </div>
-              <span className="card-label">{label}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </Link>
-          ),
-        )}
-      </div>
-      <section className="foundation">
-        <div>
-          <span className="eyebrow">ПРОЕКТ В РАЗРАБОТКЕ</span>
-          <h2>Хорошие открытия начинаются с основы</h2>
-          <p>
-            Навигация и сервер готовы к развитию. Карта, реальные места и
-            AI-функции — следующий этап.
-          </p>
-          <div className="feature-links">
-            <Link to="/route-planner">
-              <Route size={16} />
-              Маршруты
-              <ArrowRight size={14} />
-            </Link>
-            <Link to="/wildlens">
-              <ScanEye size={16} />
-              WildLens
-              <ArrowRight size={14} />
-            </Link>
+            }
+          >
+            <MapCanvas
+              items={items}
+              active={active}
+              onSelect={select}
+              onDetails={details}
+              selectionMode={mode}
+              onFullscreen={() => setFullscreen(true)}
+            />
+          </Suspense>
+          <div className="discover-welcome">
+            <h1>{kk.mapFirst.title}</h1>
+            <p>
+              {active
+                ? kk.discovery.destinations[active.id].country
+                : kk.mapFirst.empty}
+            </p>
+            <div>
+              {["bali", "kyoto", "venice"]
+                .map((id) => items.find((d) => d.id === id))
+                .filter((d): d is Destination => Boolean(d))
+                .map((d) => (
+                  <button
+                    key={d.id}
+                    aria-pressed={active?.id === d.id}
+                    onClick={(e) => select(d, e.detail === 0)}
+                  >
+                    {kk.discovery.destinations[d.id].city}
+                  </button>
+                ))}
+            </div>
+            {active && (
+              <details className="discover-coordinate-source">
+                <summary>{kk.mapFirst.source}</summary>
+                <p>{kk.mapFirst.sourceNote}</p>
+                <a
+                  href={coordinates[active.id].source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {kk.common.openSource}
+                  <ArrowUpRight size={12} />
+                </a>
+              </details>
+            )}
           </div>
-        </div>
-        <div className="connection-panel">
-          <ApiStatus />
-          <p className="config-note">
-            Frontend Supabase:{" "}
-            {isSupabaseConfigured ? "настроен" : "ожидает переменных окружения"}
-            . Статус настройки не проверяет доступность базы.
-          </p>
-        </div>
-      </section>
-    </>
+          <CompactAIGuide />
+        </section>
+        <RecommendationsPanel
+          items={items}
+          active={active}
+          onSelect={select}
+          onDetails={details}
+        />
+      </div>
+      <DestinationDialog
+        destination={selected}
+        onClose={() => setSelected(null)}
+      />
+      {fullscreen && (
+        <FullScreenDiscoverMap
+          items={items}
+          active={active}
+          onSelect={select}
+          onDetails={details}
+          onClose={() => setFullscreen(false)}
+        />
+      )}
+    </div>
   );
 }

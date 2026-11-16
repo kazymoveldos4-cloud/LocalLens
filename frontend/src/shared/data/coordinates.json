@@ -1,0 +1,74 @@
+{
+  "kyoto": {
+    "lat": 35.01161111111111,
+    "lng": 135.76811111111112,
+    "source": "https://www.wikidata.org/wiki/Q34600",
+    "revision": 2565609745,
+    "label": "Kyoto",
+    "checkedAt": "2026-11-15"
+  },
+  "venice": {
+    "lat": 45.439722222222,
+    "lng": 12.331944444444,
+    "source": "https://www.wikidata.org/wiki/Q641",
+    "revision": 2568662359,
+    "label": "Venice",
+    "checkedAt": "2026-11-15"
+  },
+  "seoul": {
+    "lat": 37.56,
+    "lng": 126.99,
+    "source": "https://www.wikidata.org/wiki/Q8684",
+    "revision": 2566034221,
+    "label": "Seoul",
+    "checkedAt": "2026-11-15"
+  },
+  "lauterbrunnen": {
+    "lat": 46.599722222222,
+    "lng": 7.9086111111111,
+    "source": "https://www.wikidata.org/wiki/Q64011",
+    "revision": 2569054115,
+    "label": "Lauterbrunnen",
+    "checkedAt": "2026-11-15"
+  },
+  "bangkok": {
+    "lat": 13.75,
+    "lng": 100.51666666667,
+    "source": "https://www.wikidata.org/wiki/Q1861",
+    "revision": 2567630402,
+    "label": "Bangkok",
+    "checkedAt": "2026-11-15"
+  },
+  "cappadocia": {
+    "lat": 38.670556,
+    "lng": 34.839167,
+    "source": "https://www.wikidata.org/wiki/Q217265",
+    "revision": 2560583092,
+    "label": "Cappadocia",
+    "checkedAt": "2026-11-15"
+  },
+  "bali": {
+    "lat": -8.35638888888889,
+    "lng": 115.071941666667,
+    "source": "https://www.wikidata.org/wiki/Q4648",
+    "revision": 2559734261,
+    "label": "Bali Island",
+    "checkedAt": "2026-11-15"
+  },
+  "lofoten": {
+    "lat": 68.33305555555556,
+    "lng": 14.66638888888889,
+    "source": "https://www.wikidata.org/wiki/Q186822",
+    "revision": 2537372928,
+    "label": "Lofoten",
+    "checkedAt": "2026-11-15"
+  },
+  "vik": {
+    "lat": 63.419444444444444,
+    "lng": -19.009722222222223,
+    "source": "https://www.wikidata.org/wiki/Q685369",
+    "revision": 2569475281,
+    "label": "Vík í Mýrdal",
+    "checkedAt": "2026-11-15"
+  }
+}
