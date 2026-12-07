@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "branch": "feature/stage6-top-events",
+  "audited_head": "0f14b81ebc741aa5d736f4823344ad892a925bb6",
+  "scope": "All fetched branches and local reflog history; all tracked current files; screenshot review",
+  "history": {
+    "commits": 5,
+    "objects": 699,
+    "blob_versions": 548,
+    "image_versions": 134,
+    "sensitive_paths_found": 0,
+    "known_environment_value_hits": 0,
+    "provider_key_hits": 0,
+    "literal_jwt_hits": 0,
+    "private_key_hits": 0,
+    "database_credential_hits": 0,
+    "reviewed_credential_matches": "26 synthetic test fixtures",
+    "reviewed_email_matches": "20 synthetic fixture / URL-security test matches; no private account email found"
+  },
+  "images": "All docs previews reviewed across current and historical content; no real account credentials or private user details detected. Public author/license metadata retained.",
+  "gitignore": {
+    "env_files_ignored": true,
+    "env_examples_allowed": true,
+    "local_provider_state_ignored": true,
+    "build_and_dependency_artifacts_ignored": true
+  },
+  "tests": {
+    "backend": 396,
+    "frontend": 104,
+    "ruff": "passed",
+    "typescript": "passed",
+    "production_build": "passed"
+  },
+  "warnings": [
+    "Starlette/httpx deprecation",
+    "Vite large chunk advisory"
+  ],
+  "publication_plan": "Push feature branch; fast-forward main only if still an ancestor; no force push; verify anonymous public access and matching file blobs",
+  "external_ai_event_api_calls": 0,
+  "production_database_writes": 0
+}
