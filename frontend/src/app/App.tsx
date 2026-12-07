@@ -1,3 +1,5 @@
+import { AuthPage } from "../features/auth/AuthPage";
+import { ProfilePage } from "../features/profile/ProfilePage";
 import { kk } from "../shared/i18n";
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./Layout";
@@ -16,6 +18,9 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="login" element={<AuthPage />} />
+        <Route path="register" element={<AuthPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="explore" element={<ExplorePage />} />
         <Route path="hidden-gems" element={<HiddenGemsPage />} />
         <Route path="culture" element={<CulturePage />} />

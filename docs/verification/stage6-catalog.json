@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "branch": "feature/stage6-top-events",
+  "provider_default": "catalog",
+  "catalog": {
+    "records": 50,
+    "countries": 7,
+    "documented_prices": 16,
+    "explicitly_free": 4,
+    "licensed_images": 0,
+    "includes_distinct_sessions_and_program_series": true
+  },
+  "checks": {
+    "backend_tests_passed": 396,
+    "frontend_tests_passed": 104,
+    "sql_assertions_passed": 99,
+    "rust_tests_passed": 1,
+    "ruff": "passed",
+    "typescript": "passed",
+    "production_build": "passed",
+    "protected_config_hashes_unchanged": [
+      "frontend/src-tauri/Cargo.lock",
+      "frontend/src-tauri/tauri.conf.json",
+      "frontend/vite.config.ts"
+    ],
+    "secret_scan_leak_files": 0,
+    "browser_fixture_scenarios_passed": 22,
+    "browser_js_errors": 0,
+    "browser_csp_errors": 0
+  },
+  "native": {
+    "app": "locallens-desktop",
+    "real_launch": true,
+    "events_navigation": true,
+    "catalog_notice_and_empty_state": true,
+    "free_filter_request_http_status": 200,
+    "backend_port": 8001,
+    "populated_catalog_and_save_trip_acceptance": "pending manual SQL import"
+  },
+  "production": {
+    "migrations_executed": false,
+    "catalog_import_executed": false,
+    "external_event_or_ai_api_calls": 0
+  },
+  "pending": [
+    "Owner review and apply only new 202612070001_stage6_catalog.sql",
+    "Owner review and execute events.catalog.import.sql",
+    "Verify populated catalog and save/trip in real native app after import"
+  ],
+  "limitations": [
+    "No photos without redistribution permission",
+    "Venue-complex coordinates, not hall/entrance",
+    "Source re-verification and SQL refresh are manual",
+    "Large Vite chunks warning remains"
+  ]
+}

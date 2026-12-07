@@ -1,9 +1,5 @@
 import { kk, placeName } from "../i18n";
-import {
-  destinations,
-  photoPath,
-  type DestinationId,
-} from "../data/destinations";
+import { destinations, photoPath } from "../data/destinations";
 import coordinates from "../data/coordinates.json";
 import type { Place } from "../../lib/ai";
 export type MapPoint = {
@@ -45,13 +41,16 @@ export function validPoint(value: unknown): value is MapPoint {
     (!p.country ||
       (typeof p.country === "string" && p.country.length <= 100)) &&
     (!p.description ||
-      (typeof p.description === "string" && p.description.length <= 3000)) &&
+      (typeof p.description === "string" && p.description.length <= 4000)) &&
     (!p.backendId || typeof p.backendId === "string") &&
     (p.zoom === undefined ||
       (Number.isFinite(p.zoom) && p.zoom >= 2 && p.zoom <= 18)) &&
     (!p.source || safeURL(p.source)) &&
     (!p.coordinateSource || safeURL(p.coordinateSource)) &&
-    (!p.image || /^\/images\/discovery\/[a-z-]+\.jpg$/.test(p.image))
+    (!p.image ||
+      /^\/images\/(?:discovery\/[a-z-]+\.jpg|catalog\/[a-f0-9-]{36}\.(?:jpg|png|webp))$/.test(
+        p.image,
+      ))
   );
 }
 export const worldPoints: MapPoint[] = destinations.map((d) => {
@@ -84,53 +83,15 @@ export function fromPlace(place: Place): MapPoint | null {
   };
   return validPoint(p) ? p : null;
 }
-export type EventCategory =
-  "concerts" | "festivals" | "sports" | "culture" | "exhibitions";
-export type EventId = keyof typeof kk.featurePages.eventRecords;
-export type DemoEvent = {
-  id: EventId;
-  categories: EventCategory[];
-  source: string;
-  photo: DestinationId;
-  date: null;
-};
-export const demoEvents: DemoEvent[] = [
-  {
-    id: "jazz",
-    categories: ["concerts", "festivals"],
-    source: "https://www.montreuxjazzfestival.com/en/",
-    photo: "lauterbrunnen",
-    date: null,
-  },
-  {
-    id: "fringe",
-    categories: ["festivals", "culture"],
-    source: "https://www.edfringe.com/",
-    photo: "lofoten",
-    date: null,
-  },
-  {
-    id: "wimbledon",
-    categories: ["sports"],
-    source: "https://www.wimbledon.com/",
-    photo: "venice",
-    date: null,
-  },
-  {
-    id: "biennale",
-    categories: ["exhibitions", "culture"],
-    source: "https://www.labiennale.org/en",
-    photo: "venice",
-    date: null,
-  },
-  {
-    id: "music",
-    categories: ["concerts", "culture"],
-    source: "https://www.labiennale.org/en",
-    photo: "venice",
-    date: null,
-  },
-];
+// Preserve historical local save identities; never present these as live events.
+export const legacyEventIds = [
+  "jazz",
+  "fringe",
+  "wimbledon",
+  "biennale",
+  "music",
+] as const;
+export type EventId = (typeof legacyEventIds)[number];
 export const cultureDestinations = [
   "kyoto",
   "venice",

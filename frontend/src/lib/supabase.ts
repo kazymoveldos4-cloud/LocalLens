@@ -9,7 +9,7 @@ export const supabase =
   url && key
     ? createClient(url, key, {
         auth: {
-          persistSession: false,
+          persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: false,
         },

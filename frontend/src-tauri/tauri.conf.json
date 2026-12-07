@@ -19,19 +19,27 @@
         "height": 850,
         "minWidth": 390,
         "minHeight": 600,
-        "useHttpsScheme": false
+        "useHttpsScheme": false,
+        "dragDropEnabled": false
       }
     ],
     "security": {
-      "capabilities": ["main"],
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://a.tile.opentopomap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org ipc: http://ipc.localhost http://127.0.0.1:8000; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'",
-      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://a.tile.opentopomap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org ipc: http://ipc.localhost http://127.0.0.1:8000 ws://127.0.0.1:5173; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'"
+      "capabilities": [
+        "main"
+      ],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://a.tile.opentopomap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org ipc: http://ipc.localhost http://127.0.0.1:8001 https://xkhbrvbwvrmazknszoaq.supabase.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://a.tile.opentopomap.org https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org ipc: http://ipc.localhost http://127.0.0.1:8001 ws://127.0.0.1:5173 https://xkhbrvbwvrmazknszoaq.supabase.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'"
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
     "windows": {
       "webviewInstallMode": {
         "type": "downloadBootstrapper"

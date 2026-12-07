@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "mode": "mock Auth/API/Gemini, production bundle, real browser; not native",
+  "checks": [
+    "file picker and preview",
+    "drag/drop",
+    "clipboard paste and replacement",
+    "analysis loading/result/history/catalog marker",
+    "cloud saved place",
+    "confirmed new trip",
+    "confirmed existing trip/day",
+    "history restored after reload",
+    "delete history",
+    "localized unavailable error",
+    "abort in flight",
+    "explicit manual catalog search",
+    "responsive 1440/390 and screenshots",
+    "unconfigured multimodal model disabled",
+    "account switch clears A history and private UI"
+  ],
+  "analysisCalls": 3,
+  "realGeminiCalls": 0,
+  "errors": [],
+  "violations": []
+}

@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-open-event-ticket"
+description = "Open validated HTTPS Ticketmaster event links in the Windows default browser."
+commands.allow = ["open_event_ticket"]

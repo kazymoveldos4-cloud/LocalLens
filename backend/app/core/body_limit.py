@@ -14,7 +14,13 @@ class APIBodyLimitMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or not scope["path"].startswith("/api/"):
             return await self.app(scope, receive, send)
-        limit = MAX_IMAGE_BYTES if scope["path"] == "/api/wildlens/analyze" else 65536
+        limit = (
+            10 * 1024 * 1024
+            if scope["path"] == "/api/wildlens/searches" and scope["method"] == "POST"
+            else MAX_IMAGE_BYTES
+            if scope["path"] == "/api/wildlens/analyze"
+            else 65536
+        )
         headers = dict(scope.get("headers", []))
         try:
             length = int(headers.get(b"content-length", b"0"))

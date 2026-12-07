@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "branch": "feature/stage5-wildlens",
+  "real_gemini_calls": 0,
+  "live_recognition_verified": false,
+  "production_migration_applied": false,
+  "production_writes_by_tests": false,
+  "tests": {
+    "backend_pytest": 274,
+    "wildlens_backend_cases": 49,
+    "ruff": "pass",
+    "frontend_vitest": 75,
+    "new_frontend_cases": 17,
+    "typescript": "pass",
+    "production_build": "pass",
+    "local_sql_rls_assertions": 25,
+    "browser_e2e_fixture_scenarios": 15,
+    "cargo_check_locked_offline": "pass"
+  },
+  "native": {
+    "launch": "pass",
+    "process_id_observed": 22468,
+    "backend_8001_health": "ok",
+    "wildlens_configured": false,
+    "full_native_ui_scenarios": "not verified; computer-use trusted Node process exited unexpectedly"
+  },
+  "source_integrity": {
+    "changed_baseline_files": [
+      "backend\\app\\main.py",
+      "backend\\app\\core\\body_limit.py",
+      "backend\\app\\core\\config.py",
+      "backend\\app\\modules\\wildlens\\images.py",
+      "frontend\\src\\locales\\kk.json",
+      "frontend\\src\\features\\wildlens\\imageValidation.ts",
+      "frontend\\src\\features\\wildlens\\WildLensPage.tsx",
+      "frontend\\src-tauri\\tauri.conf.json"
+    ],
+    "other_pages_maps_guide_old_migrations_and_Cargo_lock_unchanged": true,
+    "private_key_scan": "pass; Supabase publishable key excluded"
+  },
+  "limits": [
+    "Migration requires manual review/application by owner",
+    "Multimodal model deliberately unconfigured pending real verification",
+    "No live Gemini recognition or real private WildLens history checked",
+    "Matching is bounded to first 500 published public catalog rows; no worldwide reverse-image index",
+    "Cancellation racing an already committed history insert cannot roll back that commit"
+  ],
+  "local_cors": {
+    "preflight_status": 200,
+    "allowed_origin": "http://127.0.0.1:5173",
+    "wildlens_hint_header_allowed": true
+  }
+}

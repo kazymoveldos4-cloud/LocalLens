@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "branch": "feature/stage6-top-events",
+  "groq_requests": 9,
+  "groq_limit": 10,
+  "gemini_requests": 0,
+  "ticketmaster_requests": 0,
+  "seatgeek_requests": 0,
+  "verified_text_model": "openai/gpt-oss-20b",
+  "listed_candidates": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b"
+  ],
+  "kazakh_plain": "pass",
+  "streaming_json": "pass",
+  "real_route": "not confirmed; rejected by validation/provider",
+  "real_history_commit": "not checked: no authenticated live session",
+  "vision": "pending consented image path",
+  "native": "compiled and process launched; GUI tool kernel.js unavailable",
+  "backend_tests": 381,
+  "new_groq_tests": 24,
+  "frontend_tests": 102,
+  "ruff": "pass",
+  "typescript": "pass",
+  "production_build": "pass",
+  "production_writes": 0,
+  "migrations_applied": 0,
+  "private_secret_scan_hits": 0,
+  "unchanged_cargo_csp_vite": true
+}

@@ -1,0 +1,77 @@
+.wildlens-workspace {
+  min-width: 0;
+}
+.wildlens-hint {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.wildlens-hint textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.wildlens-workspace textarea,
+.wildlens-trip input:not([type="checkbox"]),
+.wildlens-trip select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.wildlens-hypothesis {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.wildlens-hypothesis span {
+  display: block;
+  font-size: 0.875rem;
+}
+.wildlens-history {
+  margin-top: 28px;
+}
+.wildlens-history ul {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.wildlens-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.wildlens-trip {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.wildlens-workspace button:focus-visible,
+.wildlens-workspace .feature-dropzone:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wildlens-workspace .feature-spin {
+    animation: none;
+  }
+}
+
+.wildlens-workspace .feature-card-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+.wildlens-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 10px;
+}

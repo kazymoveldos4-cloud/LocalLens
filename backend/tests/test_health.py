@@ -56,7 +56,7 @@ def test_disallowed_cors(client):
 
 def test_mutations_not_exposed(client):
     assert client.post("/api/health").status_code == 405
-    assert client.get("/api/saved").status_code == 404
+    assert client.get("/api/saved").status_code == 401
 
 
 @pytest.mark.parametrize("origin", ["*", "https://*.example.com", "https://site.test/path"])

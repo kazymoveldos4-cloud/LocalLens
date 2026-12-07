@@ -45,7 +45,7 @@ export interface WildResult {
   notice: string;
 }
 export async function loadPlaces(): Promise<Place[]> {
-  const response = await fetch(`${apiBaseUrl}/api/places`, {
+  const response = await fetch(`${apiBaseUrl}/api/catalog/places`, {
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new UiError(kk.errors.catalog);

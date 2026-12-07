@@ -1,8 +1,10 @@
+> Final Fix 30.11.2026: новый бюджет 10/10 исчерпан. Plain-запросы после исправления схемы вернули 503/504, omni-1.2 — 429 с quota=0; models.list успешен. Генерация не подтверждена. Ограниченный настраиваемый fallback протестирован; .env не менялся. [Результаты](BACKEND_STAGE4.md).
+
 # Gemini в LocalLens
 
-Основной AI-провайдер — Gemini Developer API через официальный Python SDK `google-genai` (lock: 2.34.0). Единственный адаптер: `backend/app/integrations/gemini_client.py`. React и Tauri обращаются только к FastAPI, не к Gemini.
+Основной AI-провайдер — Gemini Developer API через официальный Python SDK `google-genai` (lock: 2.34.0). Прежний адаптер `backend/app/integrations/gemini_client.py` сохранён для совместимости. Stage 4 добавляет streaming-сервис `backend/app/modules/ai_guide/gemini_service.py`; см. [отчёт Stage 4](BACKEND_STAGE4.md). React и Tauri обращаются только к FastAPI, не к Gemini.
 
-По официальной документации на 2026-11-14 актуальная Flash-модель `gemini-3.8-flash` принимает текст и изображения и поддерживает structured output. Именно она установлена по умолчанию. Доступность/квота зависят от аккаунта и региона; реальным ключом в ходе реализации не проверялись. Нет скрытого fallback на другую модель.
+Настройка по умолчанию — gemini-3.8-flash; успешный live-ответ пока не подтверждён. Резервы по умолчанию пусты; модели из списка API нельзя считать рабочими без успешной генерации. Политика ограниченного fallback описана в BACKEND_STAGE4.md.
 
 ## Подключение ключа
 
@@ -13,7 +15,11 @@
 ```dotenv
 GEMINI_API_KEY=ваш_локальный_ключ
 GEMINI_MODEL=gemini-3.8-flash
-GEMINI_TIMEOUT_SECONDS=30
+GEMINI_FALLBACK_MODELS=[]
+GEMINI_MAX_ATTEMPTS=2
+GEMINI_BACKOFF_INITIAL_SECONDS=0.5
+GEMINI_BACKOFF_MAX_SECONDS=4
+GEMINI_TIMEOUT_SECONDS=60
 GEMINI_MAX_OUTPUT_TOKENS=4096
 AI_REQUESTS_PER_MINUTE=6
 AI_REQUESTS_PER_DAY=50
@@ -39,7 +45,7 @@ npm.cmd --prefix frontend ci
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 Терминал 2:
@@ -60,7 +66,7 @@ Tauri: после установки Rust/MSVC/SDK вместо Vite запус�
 .\backend\.venv\Scripts\python.exe -m app.check_gemini
 ```
 
-Либо GET http://127.0.0.1:8000/api/ai/status. configured показывает только наличие ключа, не валидность/доступность модели. Ключ никогда не возвращается.
+Либо GET http://127.0.0.1:8001/api/ai/status. configured показывает только наличие ключа, не валидность/доступность модели. Ключ никогда не возвращается.
 
 После добавления ключа ОДИН явный живой запрос (может расходовать деньги/квоту):
 
@@ -70,7 +76,7 @@ Tauri: после установки Rust/MSVC/SDK вместо Vite запус�
 
 Эта диагностика не требует Supabase, отправляет только фиксированный общий вопрос и не печатает ответ/ключ. Она запускается вручную, не входит в тесты. Её квота процесса отдельна от работающего API, поэтому не использовать как публичный endpoint или обход API лимитов.
 
-Для проверки в интерфейсе нужны также Supabase URL/publishable key на backend и frontend и существующий аккаунт. В AI Guide/WildLens/Route Planner появится форма входа по email/password. Сессия только в памяти, регистрация/OAuth пока отсутствуют. Backend проверяет user JWT через Supabase Auth; права/база не изменяются приложением без отдельной реализации feature endpoints.
+Для проверки в интерфейсе нужны также Supabase URL/publishable key на backend и frontend и существующий аккаунт. В AI Guide/WildLens/Route Planner появится форма входа по email/password. SDK сохраняет сессию; регистрация и восстановление через email OTP описаны в BACKEND_STAGE3.md. OAuth отсутствует. Backend проверяет user JWT через Supabase Auth; права/база не изменяются приложением без отдельной реализации feature endpoints.
 
 В Tauri для входа добавить точный HTTPS host своего Supabase проекта в connect-src у csp/devCsp, как описано в DEPLOYMENT.md. Для browser dev это не нужно.
 
@@ -80,7 +86,7 @@ Tauri: после установки Rust/MSVC/SDK вместо Vite запус�
 
 Все POST требуют `Authorization: Bearer <Supabase access token>`. Token — только в заголовке, не в URL/логах. Идентичность из тела/заголовка user_id не принимается. Без входа — 401; без настроенного Supabase Auth — 503. Не отключать auth ради проверки Gemini: для неё есть локальная явная CLI-команда.
 
-- GET /api/places — открытый каталог подтверждённых публичных мест, без AI-запроса.
+- GET /api/catalog/places — открытый каталог подтверждённых публичных мест, без AI-запроса.
 - GET /api/ai/status — provider/model/configured, без ключа и сетевого вызова Gemini.
 - POST /api/ai-guide/ask — JSON `{ "question": "Как подготовиться к поездке?", "external_processing_consent": true }`.
 - POST /api/recommendations — JSON `{ "interests": ["culture"], "preferences": "Интересует архитектура", "external_processing_consent": true }`. Python ранжирует по совпадению tags, Gemini добавляет персональный текст. `personalize:false` — только Python, без Gemini/consent.
@@ -120,3 +126,7 @@ npm.cmd --prefix frontend run build
 Autouse fixture запрещает создание настоящего genai.Client. Тесты используют mock SDK/HTTP: ошибки, дедлайн, квоты, изоляцию auth, недопустимые ответы, image MIME/EXIF/animation/size, Python ranking/route. Live CLI в тестах не вызывается.
 
 [Модель Flash](https://aistudio.google.com/docs/models/gemini-3.8-flash) · [Официальный Python SDK](https://googleapis.github.io/python-genai/).
+
+## Fallback Stage 4
+
+Общий GEMINI_MAX_ATTEMPTS (1–5, default 2) ограничивает все модели вместе; SDK retries выключены. 503/504 допускают повтор, 404/410 требуют следующий резерв; 429 требует резерв или короткий Retry-After. Длинный cooldown не сокращается ради повтора. После provider text, при валидации, отмене и клиентском timeout повторов нет. Полная серверная валидация сохранена. Резервы задаются JSON-массивом только после реального smoke совместимых stable Flash-моделей.

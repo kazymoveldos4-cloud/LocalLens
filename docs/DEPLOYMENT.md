@@ -15,7 +15,7 @@
 
 1. Из корня: npm.cmd --prefix frontend ci; uv sync --project backend --extra dev --frozen.
 2. Подготовить .env по примерам, не перезаписывая свои значения. Ключи необязательны для health/UI.
-3. В отдельном терминале из backend: .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000.
+3. В отдельном терминале из backend: .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001.
 4. Для browser: npm.cmd --prefix frontend run dev. Для Windows shell: npm.cmd --prefix frontend run desktop:dev. Одновременно эти два frontend-процесса не нужны.
 
 Tauri запускает Vite автоматически, использует его порт 5173. Backend всегда слушает loopback, не 0.0.0.0.
@@ -26,7 +26,7 @@ npm.cmd --prefix frontend run desktop:build создаёт Rust executable и NS
 
 Backend env: APP_ENV=desktop (Swagger выключен), CORS_ORIGINS=["http://tauri.localhost"]. До полного перехода можно оставить также два локальных Vite origins. Точная пара scheme/host/port важна. Не разрешать null origin или wildcard. Production/server mode отдельно сохраняет требование HTTPS CORS.
 
-VITE_API_BASE_URL пустой: dev использует proxy; build использует http://127.0.0.1:8000. Переопределение — публичный адрес, не секрет. После изменения нужен rebuild. Стандартная HTTP-схема Tauri выбрана для локального HTTP API: HTTPS-схема ограничивает mixed content. Проверить соединение на реальном WebView2 до релиза.
+VITE_API_BASE_URL пустой: dev использует proxy; build использует http://127.0.0.1:8001. Переопределение — публичный адрес, не секрет. После изменения нужен rebuild. Стандартная HTTP-схема Tauri выбрана для локального HTTP API: HTTPS-схема ограничивает mixed content. Проверить соединение на реальном WebView2 до релиза.
 
 ## Supabase Auth в desktop
 

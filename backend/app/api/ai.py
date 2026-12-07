@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from starlette.concurrency import run_in_threadpool
 
 from app.core.auth import AuthenticatedSession, require_session
+from app.integrations.ai_dispatch import configured
 from app.integrations.gemini_client import Narrative, VisualResult
 from app.modules.ai_guide.recommendations import rank_places
 from app.modules.explore.catalog import BY_ID, PLACES, model_catalog
@@ -50,7 +51,7 @@ class RouteInput(Input):
     @classmethod
     def catalog_only(cls, value: list[str]):
         if len(set(value)) != len(value) or not set(value).issubset(BY_ID):
-            raise ValueError("Use unique IDs from /api/places")
+            raise ValueError("Use unique IDs from /api/catalog/places")
         return value
 
     @model_validator(mode="after")
@@ -64,18 +65,23 @@ def no_cache(response: Response):
     response.headers["Cache-Control"] = "no-store"
 
 
-@router.get("/places")
+@router.get("/catalog/places")
 def places():
-    return {"places": PLACES, "scope": "Small curated public-landmark catalog, not global search"}
+    return {
+        "places": PLACES,
+        "source": "curated_snapshot",
+        "storage": "in_code",
+        "scope": "Small curated public-landmark catalog, not global search",
+    }
 
 
 @router.get("/ai/status")
 def status(request: Request):
     settings = request.app.state.settings
     return {
-        "provider": "gemini",
-        "model": settings.gemini_model,
-        "configured": bool(settings.gemini_api_key.get_secret_value()),
+        "provider": settings.ai_provider,
+        "model": settings.groq_model if settings.ai_provider == "groq" else settings.gemini_model,
+        "configured": configured(settings),
         "live_connection_tested": False,
     }
 

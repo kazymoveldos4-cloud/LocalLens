@@ -1,0 +1,321 @@
+{
+  "source": "User-provided read-only Supabase SQL Editor metadata; formatting normalized.",
+  "audit": {
+    "tables": [
+      {
+        "name": "ai_conversations",
+        "rls": true
+      },
+      {
+        "name": "ai_messages",
+        "rls": true
+      }
+    ],
+    "columns": [
+      {
+        "table": "ai_conversations",
+        "name": "id",
+        "type": "uuid",
+        "nullable": "NO",
+        "default": "gen_random_uuid()"
+      },
+      {
+        "table": "ai_conversations",
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_conversations",
+        "name": "title",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_conversations",
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": "NO",
+        "default": "now()"
+      },
+      {
+        "table": "ai_conversations",
+        "name": "updated_at",
+        "type": "timestamptz",
+        "nullable": "NO",
+        "default": "now()"
+      },
+      {
+        "table": "ai_conversations",
+        "name": "version",
+        "type": "int4",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "table": "ai_conversations",
+        "name": "generation_id",
+        "type": "uuid",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "table": "ai_conversations",
+        "name": "lease_until",
+        "type": "timestamptz",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "id",
+        "type": "uuid",
+        "nullable": "NO",
+        "default": "gen_random_uuid()"
+      },
+      {
+        "table": "ai_messages",
+        "name": "conversation_id",
+        "type": "uuid",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "role",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "result",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "message_order",
+        "type": "int4",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "table": "ai_messages",
+        "name": "created_at",
+        "type": "timestamptz",
+        "nullable": "NO",
+        "default": "now()"
+      }
+    ],
+    "grants": [
+      {
+        "table": "ai_conversations",
+        "role": "authenticated",
+        "privilege": "DELETE"
+      },
+      {
+        "table": "ai_conversations",
+        "role": "authenticated",
+        "privilege": "INSERT"
+      },
+      {
+        "table": "ai_conversations",
+        "role": "authenticated",
+        "privilege": "SELECT"
+      },
+      {
+        "table": "ai_conversations",
+        "role": "authenticated",
+        "privilege": "UPDATE"
+      },
+      {
+        "table": "ai_messages",
+        "role": "authenticated",
+        "privilege": "DELETE"
+      },
+      {
+        "table": "ai_messages",
+        "role": "authenticated",
+        "privilege": "INSERT"
+      },
+      {
+        "table": "ai_messages",
+        "role": "authenticated",
+        "privilege": "SELECT"
+      },
+      {
+        "table": "ai_messages",
+        "role": "authenticated",
+        "privilege": "UPDATE"
+      }
+    ],
+    "indexes": [
+      {
+        "table": "ai_conversations",
+        "definition": "CREATE UNIQUE INDEX ai_conversations_id_user_id_key ON public.ai_conversations USING btree (id, user_id)"
+      },
+      {
+        "table": "ai_conversations",
+        "definition": "CREATE INDEX ai_conversations_owner_updated ON public.ai_conversations USING btree (user_id, updated_at DESC, id)"
+      },
+      {
+        "table": "ai_conversations",
+        "definition": "CREATE UNIQUE INDEX ai_conversations_pkey ON public.ai_conversations USING btree (id)"
+      },
+      {
+        "table": "ai_messages",
+        "definition": "CREATE UNIQUE INDEX ai_messages_conversation_id_message_order_key ON public.ai_messages USING btree (conversation_id, message_order)"
+      },
+      {
+        "table": "ai_messages",
+        "definition": "CREATE INDEX ai_messages_owner_conversation ON public.ai_messages USING btree (user_id, conversation_id, message_order)"
+      },
+      {
+        "table": "ai_messages",
+        "definition": "CREATE UNIQUE INDEX ai_messages_pkey ON public.ai_messages USING btree (id)"
+      }
+    ],
+    "policies": [
+      {
+        "table": "ai_conversations",
+        "name": "ai_conversations_owner",
+        "roles": [
+          "authenticated"
+        ],
+        "command": "ALL",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
+        "table": "ai_messages",
+        "name": "ai_messages_owner",
+        "roles": [
+          "authenticated"
+        ],
+        "command": "ALL",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1 FROM ai_conversations c WHERE ((c.id = ai_messages.conversation_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))))",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1 FROM ai_conversations c WHERE ((c.id = ai_messages.conversation_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))))"
+      }
+    ],
+    "functions": [
+      {
+        "name": "ai_claim_generation",
+        "args": "p_id uuid, p_generation uuid, p_version integer, p_message text, p_regenerate boolean",
+        "invoker": true,
+        "body_md5": "5f8e6bf71c21ed8b3c4771fd8415eeca",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "anon_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "name": "ai_complete_generation",
+        "args": "p_id uuid, p_generation uuid, p_version integer, p_message text, p_result jsonb, p_regenerate boolean",
+        "invoker": true,
+        "body_md5": "e576e88c96c7fc4b2a6afa51e437aa30",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "anon_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "name": "ai_release_generation",
+        "args": "p_id uuid, p_generation uuid",
+        "invoker": true,
+        "body_md5": "92f6b4b463eb9812955e23818c32bcdd",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "anon_execute": false,
+        "authenticated_execute": true
+      }
+    ],
+    "constraints": [
+      {
+        "table": "ai_conversations",
+        "type": "c",
+        "definition": "CHECK (((generation_id IS NULL) = (lease_until IS NULL)))"
+      },
+      {
+        "table": "ai_conversations",
+        "type": "u",
+        "definition": "UNIQUE (id, user_id)"
+      },
+      {
+        "table": "ai_conversations",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table": "ai_conversations",
+        "type": "c",
+        "definition": "CHECK (((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 100)))"
+      },
+      {
+        "table": "ai_conversations",
+        "type": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "table": "ai_conversations",
+        "type": "c",
+        "definition": "CHECK ((version >= 0))"
+      },
+      {
+        "table": "ai_messages",
+        "type": "c",
+        "definition": "CHECK (((length(btrim(text)) >= 1) AND (length(btrim(text)) <= CASE WHEN (role = 'user'::text) THEN 2000 ELSE 12000 END)))"
+      },
+      {
+        "table": "ai_messages",
+        "type": "c",
+        "definition": "CHECK ((((role = 'user'::text) AND (result IS NULL)) OR ((role = 'assistant'::text) AND (result IS NOT NULL) AND COALESCE(((jsonb_typeof(result) = 'object'::text) AND (octet_length((result)::text) <= 131072) AND (result ?& ARRAY['answer'::text, 'place_ids'::text, 'general_advice'::text, 'clarification'::text, 'plan'::text, 'conversation_id'::text, 'places'::text, 'general_advice_verified'::text]) AND ((result ->> 'answer'::text) = text) AND ((result ->> 'conversation_id'::text) = (conversation_id)::text) AND (jsonb_typeof((result -> 'places'::text)) = 'array'::text) AND (jsonb_array_length((result -> 'places'::text)) <= 8) AND (jsonb_typeof((result -> 'place_ids'::text)) = 'array'::text) AND (jsonb_array_length((result -> 'place_ids'::text)) <= 8) AND (jsonb_typeof((result -> 'general_advice'::text)) = 'array'::text) AND (jsonb_array_length((result -> 'general_advice'::text)) <= 8) AND ((result -> 'general_advice_verified'::text) = 'false'::jsonb)), false))))"
+      },
+      {
+        "table": "ai_messages",
+        "type": "u",
+        "definition": "UNIQUE (conversation_id, message_order)"
+      },
+      {
+        "table": "ai_messages",
+        "type": "f",
+        "definition": "FOREIGN KEY (conversation_id, user_id) REFERENCES ai_conversations(id, user_id) ON DELETE CASCADE"
+      },
+      {
+        "table": "ai_messages",
+        "type": "c",
+        "definition": "CHECK (((message_order >= 1) AND (message_order <= 1000)))"
+      },
+      {
+        "table": "ai_messages",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table": "ai_messages",
+        "type": "c",
+        "definition": "CHECK ((role = ANY (ARRAY['user'::text, 'assistant'::text])))"
+      }
+    ]
+  }
+}

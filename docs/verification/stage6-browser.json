@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "kind": "production browser with mock Auth/API/provider/map style; not native",
+  "checks": [
+    "real browser renders fixture source cards and missing-data event",
+    "only verified-coordinate marker; no-coordinate event stays in list",
+    "search/country/city/date/category/currency/price/sort",
+    "pagination",
+    "loading skeleton and obsolete request cancellation",
+    "cloud event save",
+    "details with event timezone/status/prices",
+    "safe official ticket link; test interception only",
+    "confirmed new event-only trip without fake place",
+    "existing trip/day; date warning; dates unchanged",
+    "409 conflict reloads trip and requires fresh confirmation",
+    "event stops visible in Route Planner",
+    "saved events restored after reload",
+    "event unsave",
+    "responsive 1440/390 and screenshots",
+    "all 50 curated real-data records via mock API: pagination, country filtering, venue markers, responsive screenshots",
+    "catalog provider uses existing cards/map and enables verified-price filters without vendor key",
+    "SeatGeek metadata: unknown prices, disabled unsupported filters, localized disclosure",
+    "honest empty state",
+    "localized provider failure and retry",
+    "no-key/disabled source does not invent events",
+    "account switch isolates event saves"
+  ],
+  "errors": [],
+  "csp": [],
+  "realTicketmasterCalls": 0,
+  "realSeatGeekCalls": 0,
+  "realGeminiCalls": 0
+}

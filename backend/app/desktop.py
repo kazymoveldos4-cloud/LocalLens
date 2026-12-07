@@ -17,7 +17,7 @@ def local_port(value: str) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="LocalLens local desktop API")
-    parser.add_argument("--port", type=local_port, default=8000)
+    parser.add_argument("--port", type=local_port, default=8001)
     args = parser.parse_args()
     # Loopback is fixed. No reload, process spawning, bundled env files or secrets.
     uvicorn.run(

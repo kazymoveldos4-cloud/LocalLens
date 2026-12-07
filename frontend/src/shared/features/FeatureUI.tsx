@@ -4,6 +4,19 @@ import { kk, format } from "../i18n";
 import { type MapPoint, type EventId } from "./data";
 import { togglePlace, toggleEvent, useLibrary } from "./library";
 import "./features.css";
+import { useCloud, refreshCloud } from "../../lib/cloud";
+import { CloudSaveButton } from "./CloudSaveButton";
+import photos from "../data/catalogPhotos.json";
+type PhotoCredit = {
+  image: string;
+  artist: string;
+  license: string;
+  license_url: string;
+  source_url: string;
+};
+function creditFor(image?: string): PhotoCredit | undefined {
+  return Object.values(photos).find((p) => p.image === image);
+}
 export function FeaturePage({
   title,
   subtitle,
@@ -16,6 +29,7 @@ export function FeaturePage({
   actions?: ReactNode;
 }) {
   const state = useLibrary();
+  const cloud = useCloud();
   return (
     <div className="feature-view">
       <header className="feature-heading">
@@ -30,6 +44,17 @@ export function FeaturePage({
           {state.error === "invalid"
             ? kk.featurePages.storageInvalid
             : kk.featurePages.storageError}
+        </p>
+      )}
+      {cloud.error && (
+        <p className="feature-error" role="alert">
+          {cloud.error}
+          <button
+            className="feature-text-button"
+            onClick={() => void refreshCloud()}
+          >
+            {kk.account.retry}
+          </button>
         </p>
       )}
       {children}
@@ -61,12 +86,16 @@ export function SaveButton({
   point,
   eventId,
   label,
+  deviceOnly = false,
 }: {
   point?: MapPoint;
   eventId?: EventId;
   label?: string;
+  deviceOnly?: boolean;
 }) {
   const { data } = useLibrary();
+  if (point?.id.startsWith("place:") && !deviceOnly)
+    return <CloudSaveButton id={point.id.slice(6)} />;
   const saved = point
     ? data.places.some((p) => p.id === point.id)
     : eventId
@@ -94,11 +123,13 @@ export function PointCard({
   onSelect,
   onDetails,
   active = false,
+  deviceOnly = false,
 }: {
   point: MapPoint;
   onSelect: (p: MapPoint, keyboard: boolean) => void;
   onDetails: (p: MapPoint) => void;
   active?: boolean;
+  deviceOnly?: boolean;
 }) {
   return (
     <article className={"feature-point-card " + (active ? "active" : "")}>
@@ -112,6 +143,11 @@ export function PointCard({
           <img
             src={point.image}
             alt={point.label}
+            title={
+              creditFor(point.image)
+                ? `${creditFor(point.image)!.artist} · ${creditFor(point.image)!.license}`
+                : undefined
+            }
             loading="lazy"
             width={600}
             height={450}
@@ -126,7 +162,7 @@ export function PointCard({
           <small>{point.country}</small>
         </span>
       </button>
-      <SaveButton point={point} />
+      <SaveButton point={point} deviceOnly={deviceOnly} />
       <button
         className="feature-point-details"
         onClick={() => onDetails(point)}
@@ -183,8 +219,10 @@ export function DetailDialog({
 export function PointDetails({
   point,
   onClose,
+  deviceOnly = false,
 }: {
   point: MapPoint | null;
+  deviceOnly?: boolean;
   onClose: () => void;
 }) {
   if (!point) return null;
@@ -200,8 +238,31 @@ export function PointDetails({
         )}
         <span className="feature-muted">{point.country}</span>
         {point.description && <p>{point.description}</p>}
+        {creditFor(point.image) && (
+          <p className="feature-source">
+            {creditFor(point.image)!.artist}
+            <span aria-hidden="true"> · </span>
+            <a
+              href={creditFor(point.image)!.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {kk.featurePages.photoSource}
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a
+              href={creditFor(point.image)!.license_url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {creditFor(point.image)!.license}
+            </a>
+            <br />
+            {kk.catalog.photoChanges}
+          </p>
+        )}
         <div className="feature-detail-actions">
-          <SaveButton point={point} />
+          <SaveButton point={point} deviceOnly={deviceOnly} />
           {point.source && (
             <a
               className="button primary"
@@ -209,12 +270,18 @@ export function PointDetails({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {kk.featurePages.source}
+              {point.source.startsWith("https://www.wikidata.org/wiki/")
+                ? kk.catalog.source
+                : kk.featurePages.source}
               <ArrowUpRight size={16} />
             </a>
           )}
         </div>
-        <DeviceNotice />
+        {point.id.startsWith("place:") && !deviceOnly ? (
+          <p className="feature-device-note">{kk.account.savedCloud}</p>
+        ) : (
+          <DeviceNotice />
+        )}
         {point.coordinateSource && (
           <a
             className="feature-source"

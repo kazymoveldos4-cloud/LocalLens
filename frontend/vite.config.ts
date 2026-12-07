@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import kk from "./src/locales/kk.json";
+
 const escapeHtml = (value: string) =>
   value.replace(
     /[&<>"']/g,
@@ -10,6 +11,7 @@ const escapeHtml = (value: string) =>
         char
       ]!,
   );
+
 export default defineConfig({
   plugins: [
     react(),
@@ -27,10 +29,21 @@ export default defineConfig({
       },
     },
   ],
+
   server: {
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
-    proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: true } },
+
+    watch: {
+      ignored: ["**/src-tauri/**"],
+    },
+
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8001",
+        changeOrigin: true,
+      },
+    },
   },
 });

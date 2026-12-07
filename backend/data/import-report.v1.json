@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "database_connected": false,
+  "written_to_database": false,
+  "places": 50,
+  "categories": 3,
+  "countries": 16,
+  "hidden_gems": 11,
+  "mode": "sql_generated"
+}

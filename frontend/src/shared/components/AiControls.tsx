@@ -32,7 +32,7 @@ export function AIAuthPanel() {
         {format(kk.auth.signedIn, {
           email: session.user.email ?? kk.auth.account,
         })}{" "}
-        {kk.auth.memory}{" "}
+        {kk.account.sessionStored}{" "}
         <button
           type="button"
           className="button secondary"

@@ -2,7 +2,9 @@
 
 Windows Desktop-приложение для изучения мест и культуры. Основной язык — Python 3.12; бизнес-логика и AI находятся в FastAPI. Интерфейс — React + TypeScript + Vite, desktop shell — Tauri 2, база и авторизация — Supabase PostgreSQL/Auth. Совместная разработка двух человек через GitHub.
 
-Работающие страницы, Layout, Sidebar, маршрутизация и `/api/health` сохранены. Пока React и FastAPI запускаются локально, Python отдельно от Tauri. Подключены Gemini AI Guide, WildLens, рекомендации и пояснения Route Planner; есть вход в существующий Supabase аккаунт. MapLibre-карты и локальные сохранения на устройстве реализованы; облачная синхронизация и автономная упаковка backend остаются следующими этапами. Серверный каталог пока содержит два публичных объекта с источниками UNESCO. Подготовлен read-only `/api/auth/me` для серверной проверки Supabase access token; таблицы и данные не менялись.
+Stage 3: Supabase email/password Auth, профиль, облачное избранное и персональные маршруты. Stage 2: 50 мест, 3 категории, 11 Hidden Gems. [Настройка, тесты и ограничения Stage 3](docs/BACKEND_STAGE3.md). Миграция Stage 3 и Email Auth, по контексту пользователя, уже применены; реальные аккаунты при разработке не создавались.
+
+Stage 4: постоянная история Supabase и нативный Tauri проверены 30.11.2026, включая перезапуск и два аккаунта. Существующая схема соответствует миграции; повторно применять её не нужно. [Итоговый отчёт](docs/BACKEND_STAGE4.md). Новый бюджет Gemini Final Fix 10/10 исчерпан: plain-генерация после исправления схемы вернула 503/504 или 429 quota=0. Ограниченный fallback протестирован; рабочая модель и настоящий AI-диалог пока не подтверждены. Стандартные адреса: frontend 5173, backend 8001.
 
 ## Структура
 
@@ -44,7 +46,7 @@ uv sync --project backend --extra dev --frozen
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 Терминал 2 — React в браузере:
@@ -53,7 +55,7 @@ cd backend
 npm.cmd --prefix frontend run dev
 ```
 
-Открыть http://127.0.0.1:5173. Главная показывает результат настоящего frontend → FastAPI запроса. Health: http://127.0.0.1:8000/api/health, Swagger в development: http://127.0.0.1:8000/docs.
+Открыть http://127.0.0.1:5173. Главная показывает результат настоящего frontend → FastAPI запроса. Health: http://127.0.0.1:8001/api/health, Swagger в development: http://127.0.0.1:8001/docs.
 
 ## Tauri на Windows
 
@@ -69,7 +71,7 @@ Tauri сам запускает Vite; второй Vite на 5173 не нуже�
 npm.cmd --prefix frontend run desktop:build
 ```
 
-Это сборка shell/NSIS, пока не автономного продукта: Python backend в installer не включён. В packaged UI API по умолчанию `http://127.0.0.1:8000`; для backend установить `APP_ENV=desktop`, а в CORS_ORIGINS добавить `http://tauri.localhost` (точный origin). В dev применяется прежний Vite proxy. Для desktop используется HashRouter, browser-маршруты сохранены.
+Это сборка shell/NSIS, пока не автономного продукта: Python backend в installer не включён. В packaged UI API по умолчанию `http://127.0.0.1:8001`; для backend установить `APP_ENV=desktop`, а в CORS_ORIGINS добавить `http://tauri.localhost` (точный origin). В dev применяется прежний Vite proxy. Для desktop используется HashRouter, browser-маршруты сохранены.
 
 ## Gemini
 
@@ -112,3 +114,15 @@ Push, публикация installer и изменения внешней баз
 ## Остальные frontend-страницы
 
 Все восемь разделов оформлены в стиле утверждённого Home. [Файлы, запуск, проверки и ограничения](docs/REMAINING_FRONTEND_PAGES.md). События демонстрационные; сохранения только на устройстве; AI использует существующий FastAPI API без имитации ответов.
+
+## Backend Stage 1
+
+Подготовлены Supabase-репозитории, Pydantic-схемы, API мест/событий/маршрутов/избранного и SQL-миграция с RLS. [Аудит, API, подключение и проверки](docs/BACKEND_STAGE1.md). Миграция в реальной базе не выполнялась; без Supabase новые API возвращают 503. Прежний Python/AI-каталог теперь доступен через `/api/catalog/places`. Frontend-дизайн сохранён; облачная синхронизация интерфейса — следующий этап.
+
+## Backend Stage 2
+
+Explore и Hidden Gems подключены к UUID API. Подготовлены 50 проверенных мест из 16 стран и безопасный офлайн-импорт. [Файлы, источники, команды и проверки](docs/BACKEND_STAGE2.md). Read-only проверка 23 ноября 2026 года подтвердила 50 мест, 3 категории и 11 Hidden Gems в рабочем API; Explore и Hidden Gems проверены с реальным API на 8001. Ручной SQL `backend/imports/places.v1.sql` остаётся инструментом владельца, повторно импортировать каталог для запуска не нужно. Dry-run из корня: `backend/.venv/Scripts/python.exe backend/scripts/import_places.py --dry-run`. Дизайн и старый Route Planner сохранены.
+
+Stage 5 WildLens: загрузка/preview/paste/drop, отдельный multimodal service, приватная история и каталог реализованы; [подключение, ручная миграция и проверки](docs/BACKEND_STAGE5.md). Реальных Gemini-вызовов — 0; распознавание и live-история Stage 5 ещё не подтверждены.
+
+Stage 6 Top Events: [настройка, ручная миграция, проверки и ограничения](docs/BACKEND_STAGE6.md).

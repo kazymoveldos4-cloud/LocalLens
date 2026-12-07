@@ -1,0 +1,3152 @@
+{
+  "verified_at": "2026-11-22T15:42:50Z",
+  "provider": "Wikidata",
+  "license": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "excluded": [
+    {
+      "title": "Hierapolis",
+      "wikidata_id": "Q7428276",
+      "reason": "Two different non-deprecated coordinate claims; not imported."
+    }
+  ],
+  "records": {
+    "Q183536": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2552755735,
+      "source_url": "https://www.wikidata.org/wiki/Q183536",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q183536.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "7f8c2721514951d99a3e61b571c201de315b8a97",
+          "datavalue": {
+            "value": {
+              "latitude": 35.658611111111114,
+              "longitude": 139.74555555555557,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q183536$988DEFF7-9FB3-4065-AD2D-BD4F8FBDD4ED",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Tokyo Tower"
+      },
+      "description_en": "tower in Tokyo, Japan",
+      "country_qids": [
+        "Q17"
+      ],
+      "instance_qids": [
+        "Q1440300",
+        "Q1068623",
+        "Q1440476",
+        "Q2319498"
+      ],
+      "entity_sha256": "b9ba43efbaa6665d95d8ba91cf52795fad39dee93ba3a9e69e962b6d57aa99d1"
+    },
+    "Q221716": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2559705534,
+      "source_url": "https://www.wikidata.org/wiki/Q221716",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q221716.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "52c793b3c3462404bf8f7763ebf51d474e838b64",
+          "datavalue": {
+            "value": {
+              "latitude": 34.994830555556,
+              "longitude": 135.78500277778,
+              "altitude": null,
+              "precision": 2.7777777777778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q221716$159571E6-B760-4614-915C-01C4DA120496",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Kiyomizu-dera"
+      },
+      "description_en": "Buddhist temple in Higashiyama-ku, Kyoto",
+      "country_qids": [
+        "Q17"
+      ],
+      "instance_qids": [
+        "Q5393308"
+      ],
+      "entity_sha256": "81fc40aaef21bc7399ce8d8c499b17f89a36ead0dd4bd158e25d79f954c82c83"
+    },
+    "Q270983": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2560783949,
+      "source_url": "https://www.wikidata.org/wiki/Q270983",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q270983.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "63c24742007addb4c0ec9ba5c2b5a99da83579b2",
+          "datavalue": {
+            "value": {
+              "latitude": 35.0395,
+              "longitude": 135.7285,
+              "altitude": null,
+              "precision": 0.0001,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q270983$B73EC76D-4B40-42F1-879B-D102F5C5B68C",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Kinkaku-ji Temple",
+        "kk": "Кинкаку-дзи"
+      },
+      "description_en": "Zen Buddhist temple in Kyoto, Japan",
+      "country_qids": [
+        "Q17"
+      ],
+      "instance_qids": [
+        "Q15835",
+        "Q5393308"
+      ],
+      "entity_sha256": "7e04c52f30918ee9743646e34dfaaf8a333e46e775b54c5e9cafe1598bfdcf70"
+    },
+    "Q188754": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2568222523,
+      "source_url": "https://www.wikidata.org/wiki/Q188754",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q188754.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "d362b990f5dce62d626d39b55a8e97e2ea7b161b",
+          "datavalue": {
+            "value": {
+              "latitude": 34.839444444444446,
+              "longitude": 134.69361111111112,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q188754$F8158557-04DA-49CC-9036-40332EEA86E8",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Himeji Castle",
+        "kk": "Химедзи сарайы"
+      },
+      "description_en": "Japanese castle complex",
+      "country_qids": [
+        "Q17"
+      ],
+      "instance_qids": [
+        "Q92026",
+        "Q11482498",
+        "Q751876"
+      ],
+      "entity_sha256": "ce28ee6b2c0a57bbf3680aa3b22d8063d69474b4af765e068c5b1e585abf6f91"
+    },
+    "Q191763": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2563891917,
+      "source_url": "https://www.wikidata.org/wiki/Q191763",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q191763.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "8bc7a62ccc61bda23024728525894bb9af916e4e",
+          "datavalue": {
+            "value": {
+              "latitude": 34.29577,
+              "longitude": 132.320105,
+              "altitude": null,
+              "precision": 0.0001,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q191763$EC7AB31C-21FD-471B-A4D2-AF1FEA8AC35B",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "0ffb5e37292fe3c9c317e60db5ee27b0d3ac0641",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "95ac565793ee688230e359a8b5de0cc2aa7a7347",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 135159299,
+                      "id": "Q135159299"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "c69bd323ec7e781f95900f88bce2e6af02f9555a",
+                  "datavalue": {
+                    "value": "https://jmapps.ne.jp/kokugakuin/det.html?data_id=183121",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P854"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Itsukushima Shrine"
+      },
+      "description_en": "Shinto shrine in Hiroshima Prefecture, Japan",
+      "country_qids": [
+        "Q17"
+      ],
+      "instance_qids": [
+        "Q125316256",
+        "Q134917286",
+        "Q845945",
+        "Q11451876"
+      ],
+      "entity_sha256": "e602e5db760d79fba90705f01e52f1201edc62f7ec6ad4199fbef816c001cc9a"
+    },
+    "Q477157": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572234801,
+      "source_url": "https://www.wikidata.org/wiki/Q477157",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q477157.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "d8f3ef1aaa473e2acdada4478e60a0d20a4c160f",
+          "datavalue": {
+            "value": {
+              "latitude": 37.579444444444,
+              "longitude": 126.99166666667,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q477157$CD6C49A7-DFA6-4431-925C-BB656F494BBA",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Changdeokgung"
+      },
+      "description_en": "palace in Seoul, South Korea",
+      "country_qids": [
+        "Q884"
+      ],
+      "instance_qids": [
+        "Q16560"
+      ],
+      "entity_sha256": "b00e291b1e2a8b7bc7271a837a01c1ccefe89001e9ff456c9488c5854645f4fc"
+    },
+    "Q482485": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2564062961,
+      "source_url": "https://www.wikidata.org/wiki/Q482485",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q482485.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "ec617dbd8c108dacbaea12a37d15a6cd59495254",
+          "datavalue": {
+            "value": {
+              "latitude": 37.5798841,
+              "longitude": 126.9767996,
+              "altitude": null,
+              "precision": 2.77778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "qualifiers": {
+          "P2386": [
+            {
+              "snaktype": "value",
+              "property": "P2386",
+              "hash": "6682807ac9330cd1f286b83f32c7b4455a5f2ed9",
+              "datavalue": {
+                "value": {
+                  "amount": "+950",
+                  "unit": "http://www.wikidata.org/entity/Q11573"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            }
+          ]
+        },
+        "qualifiers-order": [
+          "P2386"
+        ],
+        "id": "q482485$2ACFB2BB-31A2-4EAC-A9FC-89E887116C3C",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Gyeongbokgung"
+      },
+      "description_en": "palace in Seoul, South Korea",
+      "country_qids": [
+        "Q884"
+      ],
+      "instance_qids": [
+        "Q16560"
+      ],
+      "entity_sha256": "3aef6cad2f518a1f0bc2dabfe5504bbf1cad8f477f2625d97d115f1c4ed05d52"
+    },
+    "Q69134": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2516794358,
+      "source_url": "https://www.wikidata.org/wiki/Q69134",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q69134.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "6af8dd1fdc1952cdddd5b2749a2a02e46ad51bbe",
+          "datavalue": {
+            "value": {
+              "latitude": 37.551216,
+              "longitude": 126.988276,
+              "altitude": null,
+              "precision": 1e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "qualifiers": {
+          "P2386": [
+            {
+              "snaktype": "value",
+              "property": "P2386",
+              "hash": "96a4473b60ce3f9e7a90cd70382214494e7d49c2",
+              "datavalue": {
+                "value": {
+                  "amount": "+75",
+                  "unit": "http://www.wikidata.org/entity/Q11573"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            }
+          ]
+        },
+        "qualifiers-order": [
+          "P2386"
+        ],
+        "id": "q69134$31E00D00-0763-4FEE-AF1F-A2EA839B2A54",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Namsan Seoul Tower",
+        "kk": "Сеул Телемұнарасы"
+      },
+      "description_en": "communications tower in Seoul, South Korea",
+      "country_qids": [
+        "Q884"
+      ],
+      "instance_qids": [
+        "Q11166728",
+        "Q2319498"
+      ],
+      "entity_sha256": "6004ce4b8cb049c6c1d2a8c46012aac581d85896043f5460917fd8c9a681658d"
+    },
+    "Q482423": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2567227530,
+      "source_url": "https://www.wikidata.org/wiki/Q482423",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q482423.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "03b1ca01cc2f4b3573f4c7a622a147e27ed9adaa",
+          "datavalue": {
+            "value": {
+              "latitude": 37.280733333333,
+              "longitude": 127.01020277778,
+              "altitude": null,
+              "precision": 2.7777777777778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q482423$145B2F25-AE4F-4636-8F82-56792F0F1BFA",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 10000,
+                      "id": "Q10000"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Hwaseong Fortress"
+      },
+      "description_en": "palace",
+      "country_qids": [
+        "Q884"
+      ],
+      "instance_qids": [
+        "Q16560",
+        "Q57831",
+        "Q1081138"
+      ],
+      "entity_sha256": "86c65ea581013d4e9639ca3670e525bcfc5404adb45fbcd0897158803812547f"
+    },
+    "Q39054": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2547401969,
+      "source_url": "https://www.wikidata.org/wiki/Q39054",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q39054.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "f0f324d137c4debdb4e77285be047a7068c308d0",
+          "datavalue": {
+            "value": {
+              "latitude": 43.72301,
+              "longitude": 10.396624,
+              "altitude": null,
+              "precision": 1e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q39054$2B2F6431-0AF3-4014-98B4-E7225300AE48",
+        "rank": "normal"
+      },
+      "labels": {
+        "kk": "Пиза мұнарасы",
+        "en": "Leaning Tower of Pisa"
+      },
+      "description_en": "cathedral bell tower in Pisa, Italy",
+      "country_qids": [
+        "Q38"
+      ],
+      "instance_qids": [
+        "Q570116",
+        "Q33506",
+        "Q72926449",
+        "Q797765",
+        "Q92755865",
+        "Q127038589"
+      ],
+      "entity_sha256": "23d780c094bc0b0e307c1c9db849918c1c9a35f6216ded708d327b2f124922f9"
+    },
+    "Q10285": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2571650598,
+      "source_url": "https://www.wikidata.org/wiki/Q10285",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q10285.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "bc04e762c09eea2e8b5e14b5c7b4c30b7f350329",
+          "datavalue": {
+            "value": {
+              "latitude": 41.890277777778,
+              "longitude": 12.492222222222,
+              "altitude": null,
+              "precision": 0.000277778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q10285$BB0E1322-8805-4748-9544-5B050532C0F9",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Colosseum",
+        "kk": "Колизей"
+      },
+      "description_en": "ancient Roman amphitheatre, a landmark of Rome, Italy",
+      "country_qids": [
+        "Q38"
+      ],
+      "instance_qids": [
+        "Q7362268",
+        "Q839954",
+        "Q483110",
+        "Q112132548",
+        "Q3867560",
+        "Q112132522",
+        "Q124830411",
+        "Q133444874"
+      ],
+      "entity_sha256": "3a78d753d6696c8860a612b8a3ec8986f2cf9cc89728a8c99fc2db6090cf84f9"
+    },
+    "Q99309": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572500776,
+      "source_url": "https://www.wikidata.org/wiki/Q99309",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q99309.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "6ea84026f3cddf436f1e878cf28e07d57a9fdfb5",
+          "datavalue": {
+            "value": {
+              "latitude": 41.89861111111111,
+              "longitude": 12.476944444444445,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q99309$92C3483E-E3FF-4FA1-A31F-9A4692C081C7",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Pantheon"
+      },
+      "description_en": "ancient Roman temple in Rome, Italy",
+      "country_qids": [
+        "Q38"
+      ],
+      "instance_qids": [
+        "Q867143",
+        "Q21752084",
+        "Q120560",
+        "Q96376684",
+        "Q14752696",
+        "Q92755865",
+        "Q3867560",
+        "Q112132548",
+        "Q112132522",
+        "Q124830411"
+      ],
+      "entity_sha256": "031cfdc1b242869c041d054d4abd80857b114d29f1b54c28114b21f7ca2fbcb4"
+    },
+    "Q217527": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2537728283,
+      "source_url": "https://www.wikidata.org/wiki/Q217527",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q217527.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "558546f3af787cdbcaf506563f1f998be9bccd0e",
+          "datavalue": {
+            "value": {
+              "latitude": 45.434,
+              "longitude": 12.338,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q217527$228201F3-611D-435B-BA84-04E517B549D7",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Piazza San Marco"
+      },
+      "description_en": "square in Venice, Italy",
+      "country_qids": [
+        "Q38"
+      ],
+      "instance_qids": [
+        "Q174782",
+        "Q1497375"
+      ],
+      "entity_sha256": "5dfd071c4291a8c3c12317ae92199488a26d6805c0ec6d25cf35dd38601c0e4a"
+    },
+    "Q243": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2571721808,
+      "source_url": "https://www.wikidata.org/wiki/Q243",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q243.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "78482af5d2a3dadb9e01dd757e608941b5e76779",
+          "datavalue": {
+            "value": {
+              "latitude": 48.858296,
+              "longitude": 2.294479,
+              "altitude": null,
+              "precision": 2.777777777778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q243$9FC2F889-8A5B-47C7-B4DA-90C6A6562137",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "5355e80a6033d3a9ead67b6e91524bcee7051378",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "1a4f5ff949dff4de67e4236fc9112dc33bae1f2d",
+                  "datavalue": {
+                    "value": "https://cartes.gouv.fr/explorer-les-cartes?c=2.294477777777778,48.858297222222205&l=GEOGRAPHICALGRIDSYSTEMS.MAPS$GEOPORTAIL:OGC:WMTS(1;1;1;0)&permalink=yes&z=17&",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "441ae71ea06647ec450761cdcdb14b03efac6244",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 137712821,
+                      "id": "Q137712821"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P248"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "kk": "Эйфель мұнарасы",
+        "en": "Eiffel Tower"
+      },
+      "description_en": "tower located on the Champ de Mars in Paris, France",
+      "country_qids": [
+        "Q142"
+      ],
+      "instance_qids": [
+        "Q1440476",
+        "Q1440300",
+        "Q2319498"
+      ],
+      "entity_sha256": "f285ee299d755bb47c14d204758045d66a837759a4c72b969cefaa2961a6e848"
+    },
+    "Q191739": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2570953326,
+      "source_url": "https://www.wikidata.org/wiki/Q191739",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q191739.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "d613e0e3fd92a0850034052d1e973fa6656559d6",
+          "datavalue": {
+            "value": {
+              "latitude": 43.77305555555556,
+              "longitude": 11.256944444444445,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q191739$E55E9DD6-0D31-4324-BB13-6436783AC284",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "f6f3d53ad9a3add255ad50d41ca228f86932e0d7",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "8931fde9e1e988f2eeeafc690a355ce3d979cc93",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 80199870,
+                      "id": "Q80199870"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "3c9660fcd9367333d48d62d239caa60339a07fef",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2020-01-31T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P813"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Florence Cathedral"
+      },
+      "description_en": "13th-century cathedral in Florence, Italy",
+      "country_qids": [
+        "Q38"
+      ],
+      "instance_qids": [
+        "Q120560",
+        "Q2977",
+        "Q33506"
+      ],
+      "entity_sha256": "04a537db6723cdc5dc7a2569cc79639a2b1fa13d4fbfdb4f8d5f257af7f01530"
+    },
+    "Q19675": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572166382,
+      "source_url": "https://www.wikidata.org/wiki/Q19675",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q19675.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "27c32906a0e85f84c9db0b98208cdf5e5585ff6d",
+          "datavalue": {
+            "value": {
+              "latitude": 48.861111111111114,
+              "longitude": 2.3358333333333334,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q19675$68dfd528-4071-1634-a696-cedb1de89db3",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "27f7961991eb720b7598258d8079fa755b3f91a1",
+            "snaks": {
+              "P1566": [
+                {
+                  "snaktype": "value",
+                  "property": "P1566",
+                  "hash": "43e2c3029180f30a5cfdc00b46ad471ed12db480",
+                  "datavalue": {
+                    "value": "2997319",
+                    "type": "string"
+                  },
+                  "datatype": "external-id"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1566"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "kk": "Лувр",
+        "en": "Louvre Museum"
+      },
+      "description_en": "art and archeology museum in Paris, France",
+      "country_qids": [
+        "Q142"
+      ],
+      "instance_qids": [
+        "Q207694",
+        "Q17431399",
+        "Q3329412",
+        "Q570116",
+        "Q11396960"
+      ],
+      "entity_sha256": "017633526efaa03cad7ac386aee62be31fbb9586684e3221ef0f8f77fa52bd7b"
+    },
+    "Q64436": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2560608463,
+      "source_url": "https://www.wikidata.org/wiki/Q64436",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q64436.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "f5004dd76e5dc3e9659b204dc00b199d11807505",
+          "datavalue": {
+            "value": {
+              "latitude": 48.87378,
+              "longitude": 2.29504,
+              "altitude": null,
+              "precision": 2.777777777777778e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q64436$CF3079CC-4E4D-4F8C-A406-159AB6A587F2",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Arc de Triomphe"
+      },
+      "description_en": "triumphal arch in Paris",
+      "country_qids": [
+        "Q142"
+      ],
+      "instance_qids": [
+        "Q143912",
+        "Q570116",
+        "Q33506"
+      ],
+      "entity_sha256": "c39f65991f4e830d4e0fbd4b3df8a1e0042603769e154e47be34fc45c982adb1"
+    },
+    "Q2946": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2569977628,
+      "source_url": "https://www.wikidata.org/wiki/Q2946",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q2946.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "57df180e26465b8f354fc34e38cf2a74e897b142",
+          "datavalue": {
+            "value": {
+              "latitude": 48.804722222222225,
+              "longitude": 2.120277777777778,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q2946$F26BA3E1-41E4-48CE-B20C-646ACBE11EC5",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Palace of Versailles"
+      },
+      "description_en": "palace in Versailles, France and location of the Museum of the History of France",
+      "country_qids": [
+        "Q142"
+      ],
+      "instance_qids": [
+        "Q751876",
+        "Q16560",
+        "Q53536964",
+        "Q207694"
+      ],
+      "entity_sha256": "17e12668294a471d7119ae8b027264961c142be53d2d8aec2f40f43955876041"
+    },
+    "Q271466": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2569035048,
+      "source_url": "https://www.wikidata.org/wiki/Q271466",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q271466.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "448efaab4055c04a895c916f3dca785eb5266d8d",
+          "datavalue": {
+            "value": {
+              "latitude": 64.14194444444445,
+              "longitude": -21.926944444444445,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q271466$0D9A021D-15AA-48CC-8AE6-F5C9D5F227AC",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Hallgrímskirkja"
+      },
+      "description_en": "church in Reykjavík, Iceland",
+      "country_qids": [
+        "Q189"
+      ],
+      "instance_qids": [
+        "Q16970"
+      ],
+      "entity_sha256": "d8909a2d409129c7c501c4be45f4911603e717ffa582b4544a502029643e9200"
+    },
+    "Q189764": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2571682722,
+      "source_url": "https://www.wikidata.org/wiki/Q189764",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q189764.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "18d714ca50012a1d898e104489e970c7b2a23b11",
+          "datavalue": {
+            "value": {
+              "latitude": 43.9473,
+              "longitude": 4.5355,
+              "altitude": null,
+              "precision": 0.00027777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q189764$7EFA9CF4-56BB-4DC0-81B2-C129B2572BC2",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Pont du Gard"
+      },
+      "description_en": "ancient Roman aqueduct bridge that crosses the Gardon River in Vers-Pont-du-Gard, France",
+      "country_qids": [
+        "Q142"
+      ],
+      "instance_qids": [
+        "Q158438",
+        "Q3397526",
+        "Q13218676",
+        "Q1223230",
+        "Q14752696"
+      ],
+      "entity_sha256": "2a91e5b74b33d8f100e61ca12ad335321f101a9091886c4435ce7ee67d424419"
+    },
+    "Q1367886": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2560297064,
+      "source_url": "https://www.wikidata.org/wiki/Q1367886",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q1367886.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "f2db1fa0c8a80d7c15bb0557e734625c81852ca6",
+          "datavalue": {
+            "value": {
+              "latitude": 64.129167,
+              "longitude": -21.919167,
+              "altitude": null,
+              "precision": 1e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q1367886$0A8F96EF-FD99-4D22-AF78-18E5C27D2166",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 10000,
+                      "id": "Q10000"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Perlan"
+      },
+      "description_en": "a landmark in the Icelandic capital of Reykjavík",
+      "country_qids": [
+        "Q189"
+      ],
+      "instance_qids": [
+        "Q811979"
+      ],
+      "entity_sha256": "6bd114768faeb347baeeebd2f37db520530f97d16514d05da5018809182edbf2"
+    },
+    "Q1783706": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572178775,
+      "source_url": "https://www.wikidata.org/wiki/Q1783706",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q1783706.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "9eca328fd1d583a327e1abecbb5b90f91e383fd9",
+          "datavalue": {
+            "value": {
+              "latitude": 64.15027778,
+              "longitude": -21.9325,
+              "altitude": null,
+              "precision": 0.00027777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q1783706$CCA23878-5D00-4687-8B8D-CA2F96E00362",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 48183,
+                      "id": "Q48183"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Harpa",
+        "kk": "Харпа"
+      },
+      "description_en": "concert hall and conference center in Reykjavík, Iceland",
+      "country_qids": [
+        "Q189"
+      ],
+      "instance_qids": [
+        "Q1060829"
+      ],
+      "entity_sha256": "2b6117deb7f4670071c59c21d1908dfcd49cd8d61ed61d6930d6a1b157f58cdb"
+    },
+    "Q43280": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2535661817,
+      "source_url": "https://www.wikidata.org/wiki/Q43280",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q43280.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "f1fda34e0c47da4a53403f63e62cb5601105323a",
+          "datavalue": {
+            "value": {
+              "latitude": 59.906944444444,
+              "longitude": 10.753611111111,
+              "altitude": null,
+              "precision": 0.00027777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q43280$3A857C80-B0A6-408C-ADF1-E4A42B8214D2",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 206855,
+                      "id": "Q206855"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Oslo Opera House"
+      },
+      "description_en": "opera house in Oslo, Norway",
+      "country_qids": [
+        "Q20"
+      ],
+      "instance_qids": [
+        "Q153562",
+        "Q1060829"
+      ],
+      "entity_sha256": "a64f9f10b1aa958b9d227b481647071b7a97571b3cc34c692222af05cb60f68c"
+    },
+    "Q7460945": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2491550848,
+      "source_url": "https://www.wikidata.org/wiki/Q7460945",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q7460945.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "3479e1ff2606561588cce5dbdd5f08125fcd6778",
+          "datavalue": {
+            "value": {
+              "latitude": 59.927666666667,
+              "longitude": 10.698888888889,
+              "altitude": null,
+              "precision": 2.7777777777778e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q7460945$A6AE9EF7-DE86-4E29-8B90-72FD6322B16D",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 206855,
+                      "id": "Q206855"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Vigeland installation"
+      },
+      "description_en": "sculpture installation in Frogner Park",
+      "country_qids": [
+        "Q20"
+      ],
+      "instance_qids": [
+        "Q1759852"
+      ],
+      "entity_sha256": "77afbb090db96e2512bf4d3d9c23d57f8a4a9b4a8b2e126688422a9553e82839"
+    },
+    "Q117767": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2503181461,
+      "source_url": "https://www.wikidata.org/wiki/Q117767",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q117767.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "36e7f977462abb762bea58cf891c338b11829b83",
+          "datavalue": {
+            "value": {
+              "latitude": 60.396361,
+              "longitude": 5.328417,
+              "altitude": null,
+              "precision": 1e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q117767$7F3BB003-E365-4606-B3EE-6A6D0520C1F3",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 10000,
+                      "id": "Q10000"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Fløibanen"
+      },
+      "description_en": "Funicular railway in Bergen, Norway",
+      "country_qids": [
+        "Q20"
+      ],
+      "instance_qids": [
+        "Q728937",
+        "Q142031"
+      ],
+      "entity_sha256": "5e4cfddc547108fee1eb043d2011d9208212a75afe4a282dff828e58635701ee"
+    },
+    "Q12506": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2570804085,
+      "source_url": "https://www.wikidata.org/wiki/Q12506",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q12506.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "43af9e04cda4ab8a1d32096a85dd57646d725289",
+          "datavalue": {
+            "value": {
+              "latitude": 41.00833333333333,
+              "longitude": 28.98,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q12506$03467008-8F5E-4C03-9417-F8A66A6E7D1F",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Hagia Sophia",
+        "kk": "Айя София"
+      },
+      "description_en": "mosque, museum, and former church in Istanbul, Turkey",
+      "country_qids": [
+        "Q43"
+      ],
+      "instance_qids": [
+        "Q32815",
+        "Q33506",
+        "Q96371632",
+        "Q96440023",
+        "Q32815",
+        "Q33506",
+        "Q811979",
+        "Q35112127",
+        "Q16970",
+        "Q97588309"
+      ],
+      "entity_sha256": "8e731d1193cf5cd99f00847e452fa7f3a506330ffb297007bae89166908fe7d4"
+    },
+    "Q91274": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2561617859,
+      "source_url": "https://www.wikidata.org/wiki/Q91274",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q91274.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "1996a915a8cdae187f547072c2e9585af2ec7b15",
+          "datavalue": {
+            "value": {
+              "latitude": 41.02563232486636,
+              "longitude": 28.974153190722507,
+              "altitude": null,
+              "precision": 1e-08,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q91274$C9B46C2D-9664-45D6-A33F-AE583316A869",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Galata Tower",
+        "kk": "Галата мұнарасы"
+      },
+      "description_en": "historical tower in İstanbul",
+      "country_qids": [
+        "Q43"
+      ],
+      "instance_qids": [
+        "Q12518",
+        "Q33506"
+      ],
+      "entity_sha256": "b8248aa475ee7113fd404b1e2f808bbedcef7b22b9ff74d26364ab3577520c72"
+    },
+    "Q170495": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2555216575,
+      "source_url": "https://www.wikidata.org/wiki/Q170495",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q170495.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "039efe9ee1ac4556f5370162b0fba41839a093b0",
+          "datavalue": {
+            "value": {
+              "latitude": 41.013,
+              "longitude": 28.984,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q170495$220EAD62-C397-4A32-B0D0-8ABA66C8CFA0",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Topkapı Palace",
+        "kk": "Топқапы"
+      },
+      "description_en": "palace museum in Istanbul, Turkey",
+      "country_qids": [
+        "Q43",
+        "Q12560"
+      ],
+      "instance_qids": [
+        "Q16560",
+        "Q12377751",
+        "Q33506"
+      ],
+      "entity_sha256": "506171415f8f53cb9024471597d9c02ca08f844c313b2e5f6ade739c63bd0e05"
+    },
+    "Q47721": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2571597952,
+      "source_url": "https://www.wikidata.org/wiki/Q47721",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q47721.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "b380c89b44d5f960c4cee0784153e205a3bf81f0",
+          "datavalue": {
+            "value": {
+              "latitude": -7.752,
+              "longitude": 110.49122,
+              "altitude": null,
+              "precision": 1e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q47721$4829DEE3-A518-4D1D-824A-1FC5206F1CB6",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "07bf67905db86d11d703a8de16a2054a9e09693c",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "aeccfc795e603f65fa6b812693418a3a2e868a9a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 105760289,
+                      "id": "Q105760289"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "7ce5ca35dff7930c8f3bbf5ba7a0916ec7f95f19",
+                  "datavalue": {
+                    "value": "http://sinar.big.go.id/Pencarian/Detail/3899",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P854"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Prambanan Temple"
+      },
+      "description_en": "Hindu temple in Yogyakarta and Central Java, Indonesia",
+      "country_qids": [
+        "Q252"
+      ],
+      "instance_qids": [
+        "Q134456340",
+        "Q2736554",
+        "Q842402"
+      ],
+      "entity_sha256": "c8af778eb7a76100685132c69c71a2894f0a2e1323ef745677299c1539226a16"
+    },
+    "Q42798": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572436383,
+      "source_url": "https://www.wikidata.org/wiki/Q42798",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q42798.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "389bd13e2ab604c8d97afdf8bff75b4ee58b24a8",
+          "datavalue": {
+            "value": {
+              "latitude": -7.60793,
+              "longitude": 110.20384,
+              "altitude": null,
+              "precision": 1e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q42798$894B7032-ACCB-4543-A478-B006CBDDBA63",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "a95e16dbdb607a4a3dc3c9e34144e649d0a52295",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "aeccfc795e603f65fa6b812693418a3a2e868a9a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 105760289,
+                      "id": "Q105760289"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "2e1753c72556d15b39495c1a1aa9f8e05dd550f2",
+                  "datavalue": {
+                    "value": "http://sinar.big.go.id/Pencarian/Detail/135034",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P854"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Borobudur Temple"
+      },
+      "description_en": "Buddhist temple in Java, Indonesia",
+      "country_qids": [
+        "Q252"
+      ],
+      "instance_qids": [
+        "Q5393308",
+        "Q839954",
+        "Q2736554"
+      ],
+      "entity_sha256": "6b4fdb35b762d2f41e5ec550260e147ec02d939890e5f0cd81cbb012981a4bdc"
+    },
+    "Q274141": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2567639747,
+      "source_url": "https://www.wikidata.org/wiki/Q274141",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q274141.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "f36544245fd9557ddf0c05f749f0419fb21930c3",
+          "datavalue": {
+            "value": {
+              "latitude": 41.039444444444,
+              "longitude": 29.001666666667,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q274141$030EBD55-F30D-4038-9CD0-D4A331388355",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Dolmabahçe Palace",
+        "kk": "Долмабахче сарайы"
+      },
+      "description_en": "palace in Istanbul, Turkey",
+      "country_qids": [
+        "Q43"
+      ],
+      "instance_qids": [
+        "Q16560"
+      ],
+      "entity_sha256": "d2e755c7291f4a76caa6faabf97aca63119e7f09d4ab8c3da26b0b71611c16bd"
+    },
+    "Q1381933": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2573638078,
+      "source_url": "https://www.wikidata.org/wiki/Q1381933",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q1381933.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "2edf707e42cc44453ccacaaf92e67a11cc94172b",
+          "datavalue": {
+            "value": {
+              "latitude": -8.82939,
+              "longitude": 115.084405,
+              "altitude": null,
+              "precision": 1e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q1381933$AAD0F99B-5972-4AD7-8F36-C0BFC0664A7C",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "c0e7aabaca8880468a98a40babd2468b5e83a772",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "1dc36f8ab7f43448aaf9445bff1d3b271b6edcf9",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 70885480,
+                      "id": "Q70885480"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Pura Luhur"
+      },
+      "description_en": "Balinese temple in Indonesia",
+      "country_qids": [
+        "Q252"
+      ],
+      "instance_qids": [
+        "Q3124902",
+        "Q842402"
+      ],
+      "entity_sha256": "9a9ad76299ab37e9ab7cdd1a0cb891782462512017fe2da25a5fafd2634ae906"
+    },
+    "Q724970": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2513533803,
+      "source_url": "https://www.wikidata.org/wiki/Q724970",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q724970.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "583e8959980acf043e6555119dc84c16d0cf90e6",
+          "datavalue": {
+            "value": {
+              "latitude": 13.743688888888888,
+              "longitude": 100.48891944444445,
+              "altitude": null,
+              "precision": 0.000277778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q724970$18F91860-ED15-4AC9-B3DE-1C87FD324639",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Wat Arun"
+      },
+      "description_en": "Buddhist temple in central Bangkok, Thailand",
+      "country_qids": [
+        "Q869"
+      ],
+      "instance_qids": [
+        "Q427287"
+      ],
+      "entity_sha256": "517292864f8e1ef8d7b571f3d21f9a73d718edbc54a418099141593b6face8a2"
+    },
+    "Q1045876": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2525158248,
+      "source_url": "https://www.wikidata.org/wiki/Q1045876",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q1045876.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "ebc2a2844f687bd4972e98466f4116d72622cbcc",
+          "datavalue": {
+            "value": {
+              "latitude": 13.751388888888888,
+              "longitude": 100.49277777777777,
+              "altitude": null,
+              "precision": 0.000277778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q1045876$D56DC09F-C048-4ED6-918E-03913C8F4C5B",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Wat Phra Kaew"
+      },
+      "description_en": "Royal temple complex in Bangkok, Thailand",
+      "country_qids": [
+        "Q869"
+      ],
+      "instance_qids": [
+        "Q427287"
+      ],
+      "entity_sha256": "e7f280c32e6c62330bebe356c8fc34c38c3fbd775ffa752b99cd70831ec91fb5"
+    },
+    "Q46069": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2568693352,
+      "source_url": "https://www.wikidata.org/wiki/Q46069",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q46069.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "7a8f0bd27caeb0fb42447cf3379c8f19802f3fdb",
+          "datavalue": {
+            "value": {
+              "latitude": 43.2976445,
+              "longitude": 68.2710419,
+              "altitude": null,
+              "precision": 1e-07,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q46069$45d7763e-4ca2-250f-3dcc-c663143f92f1",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Mausoleum of Khoja Ahmed Yasawi",
+        "kk": "Қожа Ахмет Ясауи кесенесі"
+      },
+      "description_en": "mausoleum in the city of Turkistan, Kazakhstan",
+      "country_qids": [
+        "Q232"
+      ],
+      "instance_qids": [
+        "Q162875"
+      ],
+      "entity_sha256": "06afc762d7d17625b9375107d9f80217846a476cb0f622da8ce2a8764c26a334"
+    },
+    "Q804210": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2527591460,
+      "source_url": "https://www.wikidata.org/wiki/Q804210",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q804210.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "73121cc12caa1b4067e2a278ba72b9cf1509dd65",
+          "datavalue": {
+            "value": {
+              "latitude": 51.12833333333333,
+              "longitude": 71.43055555555556,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q804210$39C5F5C7-5A3D-449D-A5B8-C52ACBD0D67E",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "kk": "Бәйтерек (монументі)",
+        "en": "Bayterek"
+      },
+      "description_en": "monument in Astana, Kazachstan",
+      "country_qids": [
+        "Q232"
+      ],
+      "instance_qids": [
+        "Q4989906",
+        "Q1440300"
+      ],
+      "entity_sha256": "b72760da77ab2cbc561010a98586732c81283cc892c0640b5a8cb4e3db2e0fa9"
+    },
+    "Q1059910": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2562533411,
+      "source_url": "https://www.wikidata.org/wiki/Q1059910",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q1059910.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "471788a1044d815b01daa39c5e7c7ab7e17b8fa7",
+          "datavalue": {
+            "value": {
+              "latitude": 13.746388888889,
+              "longitude": 100.49361111111,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q1059910$B0A52812-6D0A-4E52-A045-33AC6CEB61D2",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Wat Pho"
+      },
+      "description_en": "Buddhist temple in central Bangkok, Thailand",
+      "country_qids": [
+        "Q869"
+      ],
+      "instance_qids": [
+        "Q427287"
+      ],
+      "entity_sha256": "553c6e3bf8e9767435db9685f828b3572d2fd4a0c1b3eda9cd6f001d9cda03c3"
+    },
+    "Q48435": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2570024764,
+      "source_url": "https://www.wikidata.org/wiki/Q48435",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q48435.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "944f5370611da4af273d86ba87921616c7e3e178",
+          "datavalue": {
+            "value": {
+              "latitude": 41.40369,
+              "longitude": 2.17433,
+              "altitude": null,
+              "precision": 1e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q48435$3B178249-F42D-4A49-9229-03AFBE001D7A",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "b3fd5e254143d8b52cd96cff43af9af5e3a82358",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "f13c99a16441677ec69fcea23f221d866f1fc98f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 199693,
+                      "id": "Q199693"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          },
+          {
+            "hash": "437b099a5b3f65a9ee0fc682dd23bd7cda696244",
+            "snaks": {
+              "P1566": [
+                {
+                  "snaktype": "value",
+                  "property": "P1566",
+                  "hash": "39caed42d1ebf553ac12e539c0e35267b115cb3b",
+                  "datavalue": {
+                    "value": "6452887",
+                    "type": "string"
+                  },
+                  "datatype": "external-id"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1566"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Basilica and Expiatory Church of the Holy Family"
+      },
+      "description_en": "basilica under construction since 1882 in Barcelona, Spain",
+      "country_qids": [
+        "Q29"
+      ],
+      "instance_qids": [
+        "Q120560",
+        "Q133747929"
+      ],
+      "entity_sha256": "251788296a350422669f7e21b714bc8fbc584e3197e86abba41bfb205268e58b"
+    },
+    "Q190456": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2519764499,
+      "source_url": "https://www.wikidata.org/wiki/Q190456",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q190456.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "8b3907dc30a3d73d01e8278abe88380a0527e84e",
+          "datavalue": {
+            "value": {
+              "latitude": 43.235816,
+              "longitude": 76.950731,
+              "altitude": null,
+              "precision": 2.77777777778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q190456$84F8896B-68CD-4161-8B60-B1CE9AEE8AA9",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 48183,
+                      "id": "Q48183"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Central State Museum of Kazakhstan",
+        "kk": "Қазақстан Республикасының Орталық мемлекеттік мұражайы"
+      },
+      "description_en": "museum in Almaty, Kazakhstan",
+      "country_qids": [
+        "Q232"
+      ],
+      "instance_qids": [
+        "Q33506"
+      ],
+      "entity_sha256": "e5903507981227dd19032ad32e1a088b3b2e367ef28d178ec27bd8acadb35c96"
+    },
+    "Q212867": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2573187188,
+      "source_url": "https://www.wikidata.org/wiki/Q212867",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q212867.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "94945644a987024c28652dfeb04f4960fb1a664b",
+          "datavalue": {
+            "value": {
+              "latitude": 41.41361111111111,
+              "longitude": 2.1527777777777777,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q212867$15B97791-10F2-45E9-B446-BA831D224083",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Park Güell",
+        "kk": "Гуэль саябағы"
+      },
+      "description_en": "public park system in Barcelona, Spain",
+      "country_qids": [
+        "Q29"
+      ],
+      "instance_qids": [
+        "Q1759852",
+        "Q22698"
+      ],
+      "entity_sha256": "c9c1c1fcb062af2a54db7ac10dd118fb9ae170191a167f62af7bbcc8bb09c2df"
+    },
+    "Q239935": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2566368725,
+      "source_url": "https://www.wikidata.org/wiki/Q239935",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q239935.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "2c331b2f2e2492ec0aa15ca2886f8ca8e15d4910",
+          "datavalue": {
+            "value": {
+              "latitude": 39.454527777778,
+              "longitude": -0.35036388888889,
+              "altitude": null,
+              "precision": null,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q239935$444CD1E4-8224-498E-BF44-1903FC4DA751",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "City of Arts and Sciences"
+      },
+      "description_en": "cultural complex in the city of Valencia, Spain",
+      "country_qids": [
+        "Q29"
+      ],
+      "instance_qids": [
+        "Q1200957",
+        "Q1497364",
+        "Q1329623",
+        "Q33506"
+      ],
+      "entity_sha256": "94d49679db1c48a933bbe3eb00b2bf48b64007fc8c3dc1199fda5849627ab74c"
+    },
+    "Q47476": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2571969202,
+      "source_url": "https://www.wikidata.org/wiki/Q47476",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q47476.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "ef593dabe53c6b11808b70f0e6138a11b53abc59",
+          "datavalue": {
+            "value": {
+              "latitude": 37.17634,
+              "longitude": -3.58821,
+              "altitude": null,
+              "precision": 1e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q47476$B142D362-77E7-4631-B572-CBC719EFA78B",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "9395e68030c96bfb92f00668b34689d1be71bf2c",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "5cb27316cabe4af965e7e999c4e0a3d9947ac5fd",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 5758805,
+                      "id": "Q5758805"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P3318": [
+                {
+                  "snaktype": "value",
+                  "property": "P3318",
+                  "hash": "240ce2c9b550c3100370d59ed8ec9fad31be6502",
+                  "datavalue": {
+                    "value": "i14929",
+                    "type": "string"
+                  },
+                  "datatype": "external-id"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "55b9bbec8b7b7cb1942edd297072c8da6836b335",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2020-07-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 10,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P3318",
+              "P813"
+            ]
+          },
+          {
+            "hash": "6685e4a66907e8d2e14001cb05ed36148ec9859d",
+            "snaks": {
+              "P1566": [
+                {
+                  "snaktype": "value",
+                  "property": "P1566",
+                  "hash": "3fabda6fb03e0d681df1df6355ee52c0f29c594f",
+                  "datavalue": {
+                    "value": "7302839",
+                    "type": "string"
+                  },
+                  "datatype": "external-id"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1566"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "kk": "Альгамбра",
+        "en": "Alhambra"
+      },
+      "description_en": "palace and fortress complex in Granada, Andalusia, Spain",
+      "country_qids": [
+        "Q29"
+      ],
+      "instance_qids": [
+        "Q1497375",
+        "Q16560",
+        "Q16560",
+        "Q1107656",
+        "Q61760621"
+      ],
+      "entity_sha256": "a82a95511c48f3387a7d189df38fb4eb1937c47936e850abeee976f5acd1ffa6"
+    },
+    "Q6373": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2572271480,
+      "source_url": "https://www.wikidata.org/wiki/Q6373",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q6373.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "db227e4939d1f4d38edd7d34a5a451d6db2fdc5c",
+          "datavalue": {
+            "value": {
+              "latitude": 51.519444444444446,
+              "longitude": -0.12694444444444444,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q6373$1BAD39F2-D541-4F15-AB9F-C42995939DFF",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "77b404a7fee8f05df53b1835d3c0c0e393494ed8",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "c5e8001398e644cbd78e959d726ee95d5664a89a",
+                  "datavalue": {
+                    "value": "https://www.britishmuseum.org/about-us/contact-us",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "British Museum",
+        "kk": "Британ музейі"
+      },
+      "description_en": "national museum in London, United Kingdom",
+      "country_qids": [
+        "Q145"
+      ],
+      "instance_qids": [
+        "Q17431399",
+        "Q3343298",
+        "Q207694",
+        "Q33506",
+        "Q708676"
+      ],
+      "entity_sha256": "007ea447687ff4c8d9090f75d9f7ad57d88f1551c56c55ee83754d7dd75d96b5"
+    },
+    "Q83125": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2565099511,
+      "source_url": "https://www.wikidata.org/wiki/Q83125",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q83125.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "528b844b71e311188c1e5b647cd1f446b32bacf5",
+          "datavalue": {
+            "value": {
+              "latitude": 51.50555555555555,
+              "longitude": -0.07527777777777778,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q83125$EAEFF9FD-3C9A-4BB1-8A00-026CCD3ECAD3",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Tower Bridge",
+        "kk": "Тауэрс көпірі"
+      },
+      "description_en": "bascule and suspension bridge in London",
+      "country_qids": [
+        "Q145"
+      ],
+      "instance_qids": [
+        "Q911663",
+        "Q12042110",
+        "Q537127",
+        "Q12570",
+        "Q132775289"
+      ],
+      "entity_sha256": "4cfe18be8a56e263df5359a88eb29c54ebb79bc5be33a3ca0a9c3859392e33db"
+    },
+    "Q188617": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2559190662,
+      "source_url": "https://www.wikidata.org/wiki/Q188617",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q188617.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "74c05cd1220382d9dca15d8269eacba88a4ca113",
+          "datavalue": {
+            "value": {
+              "latitude": 51.47888888888889,
+              "longitude": -0.2936111111111111,
+              "altitude": null,
+              "precision": 0.0002777777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q188617$6BAF04B9-8E16-4AC2-A8C5-4CC0E039C805",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Kew Gardens"
+      },
+      "description_en": "botanical garden and world's largest collection of living plants in the London Borough of Richmond upon Thames",
+      "country_qids": [
+        "Q145"
+      ],
+      "instance_qids": [
+        "Q167346",
+        "Q181916",
+        "Q38723",
+        "Q1107656"
+      ],
+      "entity_sha256": "f392ceb73ac658e4baa6548595c347c486bdbb9aaff4679450edac72bfb73b85"
+    },
+    "Q9202": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2569007015,
+      "source_url": "https://www.wikidata.org/wiki/Q9202",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q9202.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "62219111e9dbe572fd36e532c8767ba6014ba7af",
+          "datavalue": {
+            "value": {
+              "latitude": 40.689209166667,
+              "longitude": -74.044425277778,
+              "altitude": null,
+              "precision": 2.7777777777778e-07,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q9202$0ACC32A0-CED1-49E2-A4A0-3403A34737C0",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 10000,
+                      "id": "Q10000"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Statue of Liberty",
+        "kk": "Азаттық мүсіні"
+      },
+      "description_en": "monument in New York",
+      "country_qids": [
+        "Q30"
+      ],
+      "instance_qids": [
+        "Q43113623",
+        "Q1440300",
+        "Q179700",
+        "Q1779653"
+      ],
+      "entity_sha256": "4cc272b0b53b239d0e57b5a5e4cfddf185541cb85f7e2bdd2214cfaa3da520ea"
+    },
+    "Q630135": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2515612480,
+      "source_url": "https://www.wikidata.org/wiki/Q630135",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q630135.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "aad7b5c1157b6b10d41e934edb6d3893ddb0960e",
+          "datavalue": {
+            "value": {
+              "latitude": 1.283319,
+              "longitude": 103.86527,
+              "altitude": null,
+              "precision": 2.77777777778e-06,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "Q630135$1B5F0A18-BEDA-4FF4-BA6B-E0A65A044668",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 48183,
+                      "id": "Q48183"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Gardens by the Bay"
+      },
+      "description_en": "urban park in Singapore",
+      "country_qids": [
+        "Q334"
+      ],
+      "instance_qids": [
+        "Q22746"
+      ],
+      "entity_sha256": "f56c25511f4a2c732581cd75e8250209912296c9c53ca613819edb74b694c4d4"
+    },
+    "Q44440": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2564162296,
+      "source_url": "https://www.wikidata.org/wiki/Q44440",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q44440.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "26b638a1abf0686cd4d15cc0b08bddb7bdcebe09",
+          "datavalue": {
+            "value": {
+              "latitude": 37.819722222222,
+              "longitude": -122.47861111111,
+              "altitude": null,
+              "precision": 0.00027777777777778,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q44440$74651AA1-671D-4C04-BCBA-FD87A755C1B0",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Golden Gate Bridge",
+        "kk": "Алтын қақпа"
+      },
+      "description_en": "suspension bridge on the San Francisco Bay",
+      "country_qids": [
+        "Q30"
+      ],
+      "instance_qids": [
+        "Q12570",
+        "Q12042110",
+        "Q7814330",
+        "Q537127"
+      ],
+      "entity_sha256": "40d3972807a36f5c960b1ad4b39c208224e5e24a9ed11a6dcfd6ced6103eee00"
+    },
+    "Q45178": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2564427535,
+      "source_url": "https://www.wikidata.org/wiki/Q45178",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q45178.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "797f62c4228f238606fb45c5c3cf738fa4017c64",
+          "datavalue": {
+            "value": {
+              "latitude": -33.857058,
+              "longitude": 151.214897,
+              "altitude": null,
+              "precision": 1e-05,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q45178$BAB136C4-5D29-402F-A349-EF05B1BDF378",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 10000,
+                      "id": "Q10000"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143"
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "en": "Sydney Opera House",
+        "kk": "Сидней опера театры"
+      },
+      "description_en": "multi-venue performing arts centre in Sydney, New South Wales, Australia",
+      "country_qids": [
+        "Q408"
+      ],
+      "instance_qids": [
+        "Q153562",
+        "Q2319498",
+        "Q38048707"
+      ],
+      "entity_sha256": "3c0523c0ea2d75d114144a14bcf1059f2897473133906fe20536cd8f17a8e755"
+    },
+    "Q79961": {
+      "source_http_status": 200,
+      "coordinate_http_status": 200,
+      "revision": 2558124354,
+      "source_url": "https://www.wikidata.org/wiki/Q79961",
+      "coordinate_source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q79961.json",
+      "coordinate_statement": {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P625",
+          "hash": "3cfcc02a643eb5eddc371f3adecacf515bcf0d8c",
+          "datavalue": {
+            "value": {
+              "latitude": -22.951915648887244,
+              "longitude": -43.21046412278801,
+              "altitude": null,
+              "precision": 1e-07,
+              "globe": "http://www.wikidata.org/entity/Q2"
+            },
+            "type": "globecoordinate"
+          },
+          "datatype": "globe-coordinate"
+        },
+        "type": "statement",
+        "id": "q79961$FBC93E8F-5AC4-4352-B933-C760AA935934",
+        "rank": "normal"
+      },
+      "labels": {
+        "en": "Christ the Redeemer",
+        "kk": "Құтқарушы Христостың мүсіні"
+      },
+      "description_en": "colossal statue of Jesus in Rio de Janeiro, Brazil",
+      "country_qids": [
+        "Q155"
+      ],
+      "instance_qids": [
+        "Q29168169",
+        "Q15135589",
+        "Q1779653",
+        "Q179700",
+        "Q4989906"
+      ],
+      "entity_sha256": "9b1c3a1636bfb1397892332524b2ec4aa63b185cc6da6d3eaea000885846ac5d"
+    }
+  }
+}

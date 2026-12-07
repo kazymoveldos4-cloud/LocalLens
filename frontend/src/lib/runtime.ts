@@ -8,5 +8,5 @@ export function resolveApiBaseUrl(
 ): string {
   if (configured?.trim()) return configured.trim().replace(/\/$/, "");
   // Vite handles /api during dev; the packaged UI has no proxy.
-  return development ? "" : "http://127.0.0.1:8000";
+  return development ? "" : "http://127.0.0.1:8001";
 }

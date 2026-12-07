@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-30",
+  "schema": {
+    "tables": {
+      "matches": true,
+      "count": 2
+    },
+    "columns": {
+      "matches": true,
+      "count": 16
+    },
+    "grants": {
+      "matches": true,
+      "count": 8
+    },
+    "indexes": {
+      "matches": true,
+      "count": 6
+    },
+    "policies": {
+      "matches": true,
+      "count": 2
+    },
+    "functions": {
+      "matches": true,
+      "count": 3
+    },
+    "constraints": {
+      "matches": true,
+      "count": 13
+    },
+    "normalization": "Whitespace/public-schema qualification normalized; NOT NULL matched via columns (catalog contype n differs across PostgreSQL versions)."
+  },
+  "native": {
+    "actual_workspace_process": true,
+    "authenticated": true,
+    "native_bridge": true,
+    "ai_guide_heading": true,
+    "backend_8001": true,
+    "saved_diagnostic_pair": true,
+    "restored_after_backend_restart": true,
+    "distinct_second_account": true,
+    "second_account_list_hides_first": true,
+    "second_account_document_denied_404": true,
+    "second_account_rpc_denied_403": true,
+    "new_csp_errors": 0,
+    "new_js_errors": 0,
+    "new_console_errors": 0,
+    "temporary_instrumentation_removed": true
+  },
+  "live_gemini": {
+    "limit": 5,
+    "calls": [
+      {
+        "operation": "normal",
+        "model": "gemini-3.8-flash",
+        "state": "provider_error",
+        "catalog_candidates": 2,
+        "code": 503,
+        "status": "UNAVAILABLE",
+        "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "operation": "models.list",
+        "model": "gemini-3.8-flash",
+        "state": "ok",
+        "stable_flash_candidates": [
+          "models/gemini-2.5-flash",
+          "models/gemini-flash-latest",
+          "models/gemini-3.5-flash",
+          "models/gemini-omni-1.1-flash",
+          "models/gemini-omni-1.2-flash",
+          "models/gemini-3.6-flash",
+          "models/gemini-3.7-flash",
+          "models/gemini-3.8-flash"
+        ]
+      },
+      {
+        "operation": "normal",
+        "model": "gemini-2.5-flash",
+        "state": "provider_error",
+        "catalog_candidates": 2,
+        "code": 404,
+        "status": "NOT_FOUND",
+        "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+      },
+      {
+        "operation": "plan",
+        "model": "gemini-3.7-flash",
+        "state": "provider_error",
+        "catalog_candidates": 2,
+        "code": 503,
+        "status": "UNAVAILABLE",
+        "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "operation": "plan",
+        "model": "gemini-3.5-flash",
+        "state": "provider_error",
+        "catalog_candidates": 2,
+        "code": 400,
+        "status": "INVALID_ARGUMENT",
+        "message": "The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested), or schemas using complex value matchers (for example, integers or numbers with minimum/maximum bounds or strings with complex formats like date-time)"
+      }
+    ],
+    "after_wire_schema_fix": "Not re-tested: all five additionally authorized calls already used."
+  },
+  "test_data": {
+    "created_conversations": 1,
+    "created_messages": 2,
+    "title": "Stage 4 сақтау тексеруі 2026-11-30",
+    "kind": "explicit_diagnostic_storage_fixture_not_gemini",
+    "retained_in_first_test_account": true
+  },
+  "limitations": [
+    "Computer Use helper unavailable: kernel.js missing; native verification ran inside real Tauri WebView, no full visual screenshot review.",
+    "No successful real Gemini answer. Wire schema simplified after last allowed call; live retest not performed."
+  ],
+  "tests": {
+    "backend_passed": 193,
+    "frontend_passed": 58,
+    "ruff": "passed",
+    "typescript": "passed",
+    "production_build": "passed",
+    "sql_rls_persistence": "passed",
+    "browser_e2e_mock": "passed",
+    "cargo_metadata_locked_offline": "passed",
+    "cargo_check_locked_offline": "passed"
+  },
+  "cargo": {
+    "cargo_version": "1.100.1",
+    "tauri": "2.13.0",
+    "tauri_build": "2.8.0",
+    "wry": "0.58.2",
+    "packages": 404,
+    "lock_unchanged": true
+  },
+  "schema_input": "User-provided read-only Supabase SQL Editor audit, compared with a clean local PostgreSQL migration."
+}

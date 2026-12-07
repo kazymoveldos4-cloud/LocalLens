@@ -9,7 +9,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from supabase import Client
 from supabase_auth.errors import AuthApiError, AuthError
 
-from app.integrations.supabase import create_scoped_client
+from app.integrations.supabase_client import create_scoped_client
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -18,6 +18,8 @@ bearer = HTTPBearer(auto_error=False)
 class AuthenticatedSession:
     user_id: UUID
     client: Client
+    email: str | None = None
+    display_name: str | None = None
 
 
 def create_auth_transport() -> httpx.Client:
@@ -58,4 +60,10 @@ def require_session(
             raise unauthorized() from None
         # The client carries the same verified JWT for PostgREST/Storage RLS.
         # The shared transport is closed at the end of the request.
-        yield AuthenticatedSession(user_id=user_id, client=client)
+        name = response.user.user_metadata.get("display_name")
+        yield AuthenticatedSession(
+            user_id=user_id,
+            client=client,
+            email=response.user.email,
+            display_name=name[:100] if isinstance(name, str) else None,
+        )

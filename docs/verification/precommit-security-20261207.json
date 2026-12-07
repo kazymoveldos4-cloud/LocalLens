@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "scope": "All modified tracked files and non-ignored untracked files before local commit",
+  "files_scanned": 275,
+  "images_checked": 75,
+  "screenshots_visually_reviewed": 29,
+  "secrets": {
+    "known_env_values_found": 0,
+    "provider_keys_found": 0,
+    "literal_jwts_found": 0,
+    "private_keys_found": 0,
+    "database_credentials_found": 0,
+    "credential_matches_reviewed": "22 test-only fixtures; no active credentials",
+    "email_matches_reviewed": "18 synthetic test/security URL fixtures; not real user accounts"
+  },
+  "personal_data": {
+    "imports_and_data": "Public tourism/event facts, UUID catalog identities and source provenance; no private account records",
+    "verification": "Sanitized metadata/status/test summaries; no JWTs, keys, private messages, account IDs or real account emails detected",
+    "screenshots": "Mock/example.test accounts and public tourism UI; no real user credentials or personal account details detected",
+    "image_metadata": "26 public Wikimedia catalog photos contain author/copyright/license attribution; retained for license compliance; no GPS EXIF tags found"
+  },
+  "environment": {
+    "backend_env_ignored": true,
+    "backend_env_tracked": false,
+    "local_tools_and_provider_state_ignored": true
+  },
+  "tests": {
+    "backend": 396,
+    "frontend": 104,
+    "ruff": "pass",
+    "typescript": "pass",
+    "production_build": "pass",
+    "sql_suites": "stage1 extended 188 assertions plus isolation; accounts; history including restart; wildlens 25; events 44; SeatGeek 24; catalog 31",
+    "browser": "AI Guide, WildLens 15, Events 22; mocked API/Auth only"
+  },
+  "warnings": [
+    "Starlette testclient httpx deprecation",
+    "Vite chunks larger than 500 kB"
+  ],
+  "external_api_calls": 0,
+  "production_migrations_or_writes": 0,
+  "push_or_merge": false
+}

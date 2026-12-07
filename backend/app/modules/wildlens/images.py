@@ -9,9 +9,9 @@ from app.core.body_limit import MAX_IMAGE_BYTES
 MAX_PIXELS = 16_000_000
 
 
-def sanitize_image(data: bytes, declared_type: str) -> bytes:
-    if not data or len(data) > MAX_IMAGE_BYTES:
-        raise HTTPException(413 if data else 422, "Image must contain 1 byte to 5 MiB")
+def sanitize_image(data: bytes, declared_type: str, *, max_bytes=MAX_IMAGE_BYTES) -> bytes:
+    if not data or len(data) > max_bytes:
+        raise HTTPException(413 if data else 422, "Image is empty or exceeds upload limit")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)

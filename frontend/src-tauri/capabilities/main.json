@@ -1,8 +1,12 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "Render the local UI without filesystem, shell or other native API access.",
-  "windows": ["main"],
+  "description": "Local UI with a single validated Ticketmaster URL command; no generic shell or filesystem access.",
+  "windows": [
+    "main"
+  ],
   "local": true,
-  "permissions": []
+  "permissions": [
+    "allow-open-event-ticket"
+  ]
 }

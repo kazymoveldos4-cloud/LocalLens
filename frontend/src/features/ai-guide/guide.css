@@ -1,0 +1,75 @@
+/* Scoped to AI Guide; existing palette, maps and shared motion remain unchanged. */
+.guide-layout > *,
+.guide-results,
+.guide-place-grid > * {
+  min-width: 0;
+}
+.guide-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-controls label {
+  display: grid;
+  gap: 6px;
+}
+.guide-controls input:not([type="checkbox"]),
+.guide-controls select,
+.guide-results select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.guide-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.guide-markdown {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.guide-markdown p {
+  margin: 0 0 8px;
+}
+.guide-place-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.guide-map {
+  height: 300px;
+  margin-block: 16px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.guide-results section {
+  margin-block: 16px;
+}
+.guide-results fieldset {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+}
+.guide-results .feature-itinerary {
+  padding: 16px;
+}
+@media (max-width: 680px) {
+  .guide-place-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.guide-controls .guide-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

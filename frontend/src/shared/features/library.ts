@@ -1,5 +1,10 @@
 import { useSyncExternalStore } from "react";
-import { demoEvents, validPoint, type MapPoint, type EventId } from "./data";
+import {
+  legacyEventIds,
+  validPoint,
+  type MapPoint,
+  type EventId,
+} from "./data";
 export type DayPlan = { id: string; stops: MapPoint[] };
 export type RouteDraft = { id: string; title: string; days: DayPlan[] };
 export type Library = {
@@ -26,7 +31,7 @@ export function parseLibrary(raw: string | null): Library {
     !d.places.every(validPoint) ||
     !Array.isArray(d.events) ||
     d.events.length > 100 ||
-    !d.events.every((id) => demoEvents.some((e) => e.id === id)) ||
+    !d.events.every((id) => legacyEventIds.includes(id)) ||
     !Array.isArray(d.routes) ||
     d.routes.length > 30 ||
     !d.routes.every(

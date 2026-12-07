@@ -25,3 +25,6 @@ test-results/
 /frontend/src-tauri/binaries/*.exe
 /backend/build/
 /backend/*.spec
+
+# Local durable provider budget, never a bundled database.
+backend/.local/

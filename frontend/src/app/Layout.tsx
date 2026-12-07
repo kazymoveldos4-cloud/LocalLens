@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
-import { Globe2, Menu } from "lucide-react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { Globe2, Menu, UserRound } from "lucide-react";
 import { navigation } from "./navigation";
 import { Sidebar } from "../shared/components/Sidebar";
+import { useAuth } from "../lib/auth";
 import { format, kk } from "../shared/i18n";
 export function Layout() {
+  const auth = useAuth();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(() => {
     try {
@@ -81,12 +83,28 @@ export function Layout() {
             <span className="breadcrumb-divider" aria-hidden="true">
               /
             </span>
-            <strong>{current?.label ?? kk.sections.notFound.eyebrow}</strong>
+            <strong>
+              {current?.label ??
+                (location.pathname === "/profile"
+                  ? kk.account.profile
+                  : location.pathname === "/login" ||
+                      location.pathname === "/register"
+                    ? kk.account.login
+                    : kk.sections.notFound.eyebrow)}
+            </strong>
           </div>
           {mapFirst && <div id="discover-search-slot" />}
           <span className="language-label" aria-label={kk.shell.languageLabel}>
             <Globe2 size={15} />
             {kk.shell.language}
+            <Link
+              className="icon-button"
+              to={auth.session ? "/profile" : "/login"}
+              title={auth.session ? kk.account.profile : kk.account.login}
+              aria-label={auth.session ? kk.account.profile : kk.account.login}
+            >
+              <UserRound size={17} />
+            </Link>
           </span>
         </header>
         <main id="main" tabIndex={-1}>
